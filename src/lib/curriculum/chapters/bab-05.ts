@@ -9,19 +9,19 @@ export const bab05: Chapter = {
 	shortTitle: 'Triads, Bend & Vibrato',
 	toneStage: 'Crunch → Lead Overdrive',
 	summary:
-		'Tutup Fase 1 dengan tiga senjata wajib pemain reguler: triad 3-senar agar tidak bentrok dengan bass, bending & vibrato bernyanyi, serta fill Minor Pentatonic Box 1–2.',
+		'Lengkapi fondasi pemain reguler dengan triad 3-senar agar tidak bentrok dengan bass, lalu latih bending, vibrato, dan fill Minor Pentatonic Box 1–2.',
 	tunings: ['E Standard'],
 	handbook: {
-		goal: 'Lulus bab ini berarti kamu resmi menjadi PEMAIN REGULER SOLID: bebas noise, ketat rhythm, menguasai peta neck dasar, tahu voicing chord atas, dan mampu mengisi solo/fill rock pertama dengan ekspresi.',
+		goal: 'Menyelesaikan bab ini menandai kesiapan sebagai pemain reguler band: minim noise, ketat rhythm, hafal peta neck dasar, tahu voicing chord atas, dan mampu mengisi solo/fill rock pertama.',
 		toneTip:
 			'Untuk bagian solo/fill, tambah sedikit Mids atau nyalakan overdrive boost/delay tipis (slapback ~300 ms, mix rendah) supaya nada bend dan vibrato terasa menyanyi.',
 		coreConcepts: [
 			'Triad 3-senar (G–B–e) berisi hanya Root (1), 3rd, dan 5th, memungkinkanmu mengisi ruang frekuensi atas band tanpa bertabrakan dengan bass atau gitaris rhythm kedua.',
 			'Harmonisasi kunci dasar (I–IV–V–vi): dalam kunci C mayor, chord dasarnya adalah C–F–G–Am (semua memakai nada putih). Di gitar, seluruh progresi ini cukup digeser tanpa menghafal rumus rumit.',
-			'Bending yang fals dan vibrato gugup langsung merusak solo, secepat apa pun jarimu. Akurasi nada target selalu nomor satu di atas kecepatan!'
+			'Bending yang fals dan vibrato gugup langsung merusak solo, secepat apa pun jarimu. Akurasi nada target selalu lebih utama daripada kecepatan.'
 		],
 		mechanics: [
-			'Bending: selalu dorong senar dengan BANTUAN 2–3 jari (manis + tengah + telunjuk). Gunakan putaran pergelangan tangan dengan pangkal telunjuk sebagai poros di sisi neck, bukan meluruskan jari.',
+			'Bending: dorong senar dibantu 2–3 jari sekaligus (manis, tengah, dan telunjuk). Gunakan putaran pergelangan tangan dengan pangkal telunjuk sebagai poros di sisi neck, bukan meluruskan jari.',
 			'Wrist vibrato: ayunkan nada ke atas & kembali tepat ke pitch dasar mengikuti denyut metronom (1/8 atau triplet).',
 			'Pentatonic Box 1 → Box 2: pakai jari manis untuk slide di senar G atau B agar kamu tidak terjebak bermain vertikal di satu kotak saja.'
 		],
@@ -129,7 +129,7 @@ export const bab05: Chapter = {
 			targetBpm: 110,
 			defaultSubdivision: '1/8',
 			whyItMatters:
-				'Inilah jembatan antara rhythm dan lead! Mengetahui triad langsung memberimu chord bersih di panggung sekaligus nada target saat berimprovisasi.',
+				'Triad menghubungkan permainan rhythm dan lead: kamu mendapat voicing chord bersih di panggung sekaligus peta nada target saat berimprovisasi.',
 			stepByStep: [
 				'Hafalkan 3 bentuk triad di senar G–B–e (A minor): bentuk D-minor (9-10-8), bentuk barre-kecil (5-5-5), dan bentuk atas (14-13-12).',
 				'Pindahkan bentuk tersebut ke progresi band umum: Am → F → G.',
@@ -193,7 +193,7 @@ E |-----------------------------|`,
 					startBpm: 72,
 					targetBpm: 100,
 					defaultSubdivision: '1/8',
-					tip: 'Seluruh 4 chord cukup dimainkan di area fret 3–6 tanpa melompat jauh. Suara langsung rapi di mix band!',
+					tip: 'Seluruh 4 chord cukup dimainkan di area fret 3–6 tanpa melompat jauh supaya suara tetap rapi di mix band.',
 					fretboard: {
 						tuning: 'E Standard',
 						minFret: 2,
@@ -285,7 +285,7 @@ E |-----------------------------|`,
 			targetBpm: 105,
 			defaultSubdivision: '1/4',
 			whyItMatters:
-				'Bending dan vibrato adalah "sidik jari" setiap gitaris besar (Slash, Gilmour, Synyster Gates, Ken). Satu nada bend yang tepat jauh lebih memukau daripada 20 nada cepat fals.',
+				'Bending dan vibrato membentuk karakter khas gitaris seperti Slash, Gilmour, Synyster Gates, dan Ken. Satu nada bend yang akurat terdengar jauh lebih enak daripada rentetan nada cepat yang fals.',
 			stepByStep: [
 				'Petik dulu nada target (contoh fret 9 di senar G) agar telinga mengingat tingginya.',
 				'Pasang jari 3 di fret 7 dibantu jari 2 (fret 6) dan jari 1 (fret 5) di belakangnya.',
@@ -311,7 +311,7 @@ E |-----------------------------|`,
 					startBpm: 60,
 					targetBpm: 80,
 					defaultSubdivision: '1/4',
-					tip: 'Ketukan 1 = Nada target (fret 9). Ketukan 2 = Bend dari fret 7 menyamai fret 9!',
+					tip: 'Ketukan 1 adalah nada target (fret 9), ketukan 2 adalah bend dari fret 7 menyamai tinggi fret 9.',
 					fretboard: {
 						tuning: 'E Standard',
 						minFret: 5,
@@ -377,7 +377,7 @@ E |-----------------------------------|`,
 					startBpm: 72,
 					targetBpm: 105,
 					defaultSubdivision: '1/8',
-					tip: 'Kunci jari 1 di senar e fret 5 saat jari 3 mendorong senar B fret 8 untuk nuansa Oasis & Slash!',
+					tip: 'Kunci jari 1 di senar e fret 5 saat jari 3 mendorong senar B fret 8 untuk nuansa rock klasik ala Oasis dan Slash.',
 					fretboard: {
 						tuning: 'E Standard',
 						minFret: 4,
@@ -422,10 +422,10 @@ E |---------------------------------|`,
 			targetBpm: 122,
 			defaultSubdivision: '1/8',
 			whyItMatters:
-				'Sebagian besar gitaris terjebak di Box 1 seumur hidup. Menyambung Box 1 → Box 2 saja sudah langsung menggandakan area main fill & solo regulermu.',
+				'Banyak pemain lama hanya bermain di Box 1. Menyambung Box 1 ke Box 2 langsung menggandakan area main fill dan solo regulermu.',
 			stepByStep: [
 				'Hafalkan 3 posisi Root A (oranye) di area ini: senar 6 fret 5, senar 4 fret 7, dan senar 2 fret 10.',
-				'Gunakan slide jari manis dari fret 7 ke fret 9 di senar G sebagai "jembatan" masuk Box 2.',
+				'Gunakan slide jari manis dari fret 7 ke fret 9 di senar G sebagai penghubung masuk ke Box 2.',
 				'Akhiri setiap fill dengan mendarat di nada Root A disertai vibrato tenang.'
 			],
 			diagnostics: [
@@ -525,7 +525,7 @@ E |-------------------------|`,
 					startBpm: 84,
 					targetBpm: 122,
 					defaultSubdivision: '1/8',
-					tip: 'Selesaikan kalimat di B10 (nada A = Root!) agar langsung terasa tuntas dan profesional.',
+					tip: 'Selesaikan kalimat di B10 (nada Root A) agar frasa terasa tuntas.',
 					fretboard: {
 						tuning: 'E Standard',
 						minFret: 5,
@@ -569,7 +569,7 @@ E |-----------------------------|`,
 			title: 'Live Forever',
 			artist: 'Oasis',
 			tuning: 'E Standard',
-			focusTag: 'Solo Rock Pertama: Bending & Feel',
+			focusTag: 'Solo rock pertama: bending dan feel',
 			youtubeId: 'TDe1DqxwJoc',
 			practiceStages: [
 				{
@@ -599,7 +599,7 @@ E |-----------------------------|`,
 			title: "Don't Look Back in Anger",
 			artist: 'Oasis',
 			tuning: 'E Standard',
-			focusTag: 'Solo Pentatonik Melodis & Octave Feel',
+			focusTag: 'Solo pentatonik melodis dan feel oktaf',
 			youtubeId: 'r8OipmKFDeM',
 			practiceStages: [
 				{
@@ -629,7 +629,7 @@ E |-----------------------------|`,
 			title: 'Welcome to the Black Parade',
 			artist: 'My Chemical Romance',
 			tuning: 'E Standard',
-			focusTag: 'Rock Anthem Lead: Bending, Vibrato & Harmony',
+			focusTag: 'Lead rock anthem: bending, vibrato, dan harmoni',
 			youtubeId: 'RRKJiM9Njr8',
 			practiceStages: [
 				{

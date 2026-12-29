@@ -1,64 +1,75 @@
 <script lang="ts">
-	import Toast, { type ToastItem } from '$lib/components/Toast.svelte';
-	import YouTubeEmbedCard from '$lib/components/YouTubeEmbedCard.svelte';
+	import Toast, { type ToastItem } from "$lib/components/Toast.svelte";
+	import YouTubeEmbedCard from "$lib/components/YouTubeEmbedCard.svelte";
 	import {
 		CHAPTERS,
 		getStatusLabel,
 		indexProgressByKey,
-		mergeChapterProgress
-	} from '$lib/curriculum';
-	import type { ItemProgressRecord, ProgressStatus } from '$lib/curriculum/types';
-	import { getSongsterrTabUrl, getUltimateGuitarUrl } from '$lib/guitar/tabLinks';
-	import { previewStore } from '$lib/stores/previewStorage.svelte';
-	import { extractYouTubeId } from '$lib/youtube';
-	import { onMount } from 'svelte';
+		mergeChapterProgress,
+	} from "$lib/curriculum";
+	import type {
+		ItemProgressRecord,
+		ProgressStatus,
+	} from "$lib/curriculum/types";
+	import {
+		getSongsterrTabUrl,
+		getUltimateGuitarUrl,
+	} from "$lib/guitar/tabLinks";
+	import { previewStore } from "$lib/stores/previewStorage.svelte";
+	import { extractYouTubeId } from "$lib/youtube";
+	import { onMount } from "svelte";
 
-	type ChapterTab = 'guide' | 'drills' | 'routine' | 'songs';
-	const TAB_ORDER: ChapterTab[] = ['guide', 'drills', 'routine', 'songs'];
+	type ChapterTab = "guide" | "drills" | "routine" | "songs";
+	const TAB_ORDER: ChapterTab[] = ["guide", "drills", "routine", "songs"];
 
 	let { data } = $props();
 
-	let activeTab = $state<ChapterTab>('guide');
+	let activeTab = $state<ChapterTab>("guide");
 	let serverOverrides = $state<Record<string, ItemProgressRecord>>({});
 	let toast = $state<ToastItem | null>(null);
-	let lastSlug = $state('');
+	let lastSlug = $state("");
 
 	$effect(() => {
 		const slug = data.chapter.slug;
 		if (slug !== lastSlug) {
 			lastSlug = slug;
 			serverOverrides = {};
-			if (typeof window !== 'undefined' && window.location.hash === '#lagu') {
-				activeTab = 'songs';
+			if (
+				typeof window !== "undefined" &&
+				window.location.hash === "#lagu"
+			) {
+				activeTab = "songs";
 			} else {
-				activeTab = 'guide';
+				activeTab = "guide";
 			}
 		}
 	});
 
 	onMount(() => {
 		const syncHash = () => {
-			if (window.location.hash === '#lagu') {
-				activeTab = 'songs';
+			if (window.location.hash === "#lagu") {
+				activeTab = "songs";
 			}
 		};
 		syncHash();
-		window.addEventListener('hashchange', syncHash);
-		return () => window.removeEventListener('hashchange', syncHash);
+		window.addEventListener("hashchange", syncHash);
+		return () => window.removeEventListener("hashchange", syncHash);
 	});
 
 	let progressMap = $derived.by(() => {
 		if (data.isPreviewMode) return previewStore.progress;
 		return {
 			...indexProgressByKey(data.progressRows),
-			...serverOverrides
+			...serverOverrides,
 		};
 	});
 
 	let linkedCustomItems = $derived(
 		data.isPreviewMode
-			? previewStore.customItems.filter((item) => item.chapter_slug === data.chapter.slug)
-			: data.linkedCustomItems
+			? previewStore.customItems.filter(
+					(item) => item.chapter_slug === data.chapter.slug,
+				)
+			: data.linkedCustomItems,
 	);
 
 	let drillCards = $derived(
@@ -68,90 +79,111 @@
 				drill,
 				idx,
 				prog,
-				status: prog?.status ?? ('todo' as ProgressStatus)
+				status: prog?.status ?? ("todo" as ProgressStatus),
 			};
-		})
+		}),
 	);
 
 	let gateCards = $derived(
 		data.chapter.graduationGates.map((gate) => ({
 			gate,
-			checked: progressMap[gate.itemKey]?.status === 'mastered'
-		}))
+			checked: progressMap[gate.itemKey]?.status === "mastered",
+		})),
 	);
 
 	let linkedCustomCards = $derived(
 		linkedCustomItems.map((item) => ({
 			item,
-			ytId: extractYouTubeId(item.youtube_url)
-		}))
+			ytId: extractYouTubeId(item.youtube_url),
+		})),
 	);
 
 	let routineTotalMin = $derived(
-		data.chapter.routine.reduce((sum, block) => sum + block.durationMin, 0)
+		data.chapter.routine.reduce((sum, block) => sum + block.durationMin, 0),
 	);
 
 	let stats = $derived(mergeChapterProgress(data.chapter, progressMap));
-	let chapterIndex = $derived(CHAPTERS.findIndex((c) => c.slug === data.chapter.slug));
-	let prevChapter = $derived(chapterIndex > 0 ? CHAPTERS[chapterIndex - 1] : null);
+	let chapterIndex = $derived(
+		CHAPTERS.findIndex((c) => c.slug === data.chapter.slug),
+	);
+	let prevChapter = $derived(
+		chapterIndex > 0 ? CHAPTERS[chapterIndex - 1] : null,
+	);
 	let nextChapter = $derived(
-		chapterIndex >= 0 && chapterIndex < CHAPTERS.length - 1 ? CHAPTERS[chapterIndex + 1] : null
+		chapterIndex >= 0 && chapterIndex < CHAPTERS.length - 1
+			? CHAPTERS[chapterIndex + 1]
+			: null,
 	);
 
-	let tabOptions = $derived<Array<{ id: ChapterTab; label: string; badge: string }>>([
+	let tabOptions = $derived<
+		Array<{ id: ChapterTab; label: string; badge: string }>
+	>([
 		{
-			id: 'guide',
-			label: '1. Panduan & Video',
-			badge: `${data.chapter.handbook.demoVideos.length}`
+			id: "guide",
+			label: "1. Panduan & Video",
+			badge: `${data.chapter.handbook.demoVideos.length}`,
 		},
 		{
-			id: 'drills',
-			label: '2. Drill & Lulus',
-			badge: `${stats.drillsDone}/${stats.drillsTotal}`
+			id: "drills",
+			label: "2. Drill & Lulus",
+			badge: `${stats.drillsDone}/${stats.drillsTotal}`,
 		},
-		{ id: 'routine', label: `3. Rutinitas ${routineTotalMin} mnt`, badge: '4' },
 		{
-			id: 'songs',
-			label: '4. Lagu 3-Tahap',
-			badge: `${stats.songsDone}/${stats.songsTotal}`
-		}
+			id: "routine",
+			label: `3. Rutinitas ${routineTotalMin} mnt`,
+			badge: "4",
+		},
+		{
+			id: "songs",
+			label: "4. Lagu 3-Tahap",
+			badge: `${stats.songsDone}/${stats.songsTotal}`,
+		},
 	]);
 
 	function padIndex(num: number): string {
-		return String(num).padStart(2, '0');
+		return String(num).padStart(2, "0");
 	}
 
 	function handleTabKeydown(event: KeyboardEvent, current: ChapterTab) {
 		const idx = TAB_ORDER.indexOf(current);
 		let targetIdx = -1;
-		if (event.key === 'ArrowRight') targetIdx = (idx + 1) % TAB_ORDER.length;
-		else if (event.key === 'ArrowLeft') targetIdx = (idx - 1 + TAB_ORDER.length) % TAB_ORDER.length;
-		else if (event.key === 'Home') targetIdx = 0;
-		else if (event.key === 'End') targetIdx = TAB_ORDER.length - 1;
+		if (event.key === "ArrowRight")
+			targetIdx = (idx + 1) % TAB_ORDER.length;
+		else if (event.key === "ArrowLeft")
+			targetIdx = (idx - 1 + TAB_ORDER.length) % TAB_ORDER.length;
+		else if (event.key === "Home") targetIdx = 0;
+		else if (event.key === "End") targetIdx = TAB_ORDER.length - 1;
 		if (targetIdx < 0) return;
 
 		event.preventDefault();
 		const nextId = TAB_ORDER[targetIdx];
 		activeTab = nextId;
-		queueMicrotask(() => document.getElementById(`chapter-tab-${nextId}`)?.focus());
+		queueMicrotask(() =>
+			document.getElementById(`chapter-tab-${nextId}`)?.focus(),
+		);
 	}
 
-	function showToast(item: Omit<ToastItem, 'id'>) {
+	function showToast(item: Omit<ToastItem, "id">) {
 		const id = crypto.randomUUID();
 		toast = { id, ...item };
-		if (item.tone !== 'error') {
+		if (item.tone !== "error") {
 			setTimeout(() => {
 				if (toast?.id === id) toast = null;
 			}, 2600);
 		}
 	}
 
-	async function updateItemStatus(itemKey: string, status: ProgressStatus, label?: string) {
+	async function updateItemStatus(
+		itemKey: string,
+		status: ProgressStatus,
+		label?: string,
+	) {
 		if (data.isPreviewMode) {
 			previewStore.upsertProgress({ item_key: itemKey, status });
 			showToast({
-				message: label ?? `Status diperbarui: ${getStatusLabel(status)}`,
-				tone: 'success'
+				message:
+					label ?? `Status diperbarui: ${getStatusLabel(status)}`,
+				tone: "success",
 			});
 			return;
 		}
@@ -163,16 +195,16 @@
 				item_key: itemKey,
 				status,
 				best_bpm: prev?.best_bpm ?? null,
-				notes: prev?.notes ?? '',
-				last_practiced_at: new Date().toISOString()
-			}
+				notes: prev?.notes ?? "",
+				last_practiced_at: new Date().toISOString(),
+			},
 		};
 
 		try {
-			const res = await fetch('/api/progress', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ item_key: itemKey, status })
+			const res = await fetch("/api/progress", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ item_key: itemKey, status }),
 			});
 
 			if (res.status === 401) {
@@ -180,13 +212,19 @@
 				return;
 			}
 			if (!res.ok) {
-				throw new Error('Gagal menyimpan status.');
+				throw new Error("Gagal menyimpan status.");
 			}
-			const payload = (await res.json()) as { progress: ItemProgressRecord };
-			serverOverrides = { ...serverOverrides, [itemKey]: payload.progress };
+			const payload = (await res.json()) as {
+				progress: ItemProgressRecord;
+			};
+			serverOverrides = {
+				...serverOverrides,
+				[itemKey]: payload.progress,
+			};
 			showToast({
-				message: label ?? `Status diperbarui: ${getStatusLabel(status)}`,
-				tone: 'success'
+				message:
+					label ?? `Status diperbarui: ${getStatusLabel(status)}`,
+				tone: "success",
 			});
 		} catch {
 			const reverted = { ...serverOverrides };
@@ -195,38 +233,47 @@
 			serverOverrides = reverted;
 
 			showToast({
-				message: 'Gagal menyimpan progres. Periksa koneksi internet.',
-				tone: 'error',
-				retryLabel: 'Coba Lagi',
+				message: "Gagal menyimpan progres. Periksa koneksi internet.",
+				tone: "error",
+				retryLabel: "Coba Lagi",
 				onRetry: () => {
 					toast = null;
 					void updateItemStatus(itemKey, status, label);
-				}
+				},
 			});
 		}
 	}
 
 	function handleRoutineJump(href: string | undefined) {
-		if (href && href.endsWith('#lagu')) {
-			activeTab = 'songs';
+		if (href && href.endsWith("#lagu")) {
+			activeTab = "songs";
 		}
 	}
 </script>
 
 <svelte:head>
-	<title>Bab {data.chapter.number}: {data.chapter.shortTitle} | FretForge</title>
+	<title
+		>Bab {data.chapter.number}: {data.chapter.shortTitle} | FretForge</title
+	>
 </svelte:head>
 
 <div class="space-y-6 pb-12">
 	<!-- Chapter Header -->
 	<section class="console-panel p-5 sm:p-6">
-		<nav class="flex flex-wrap items-center gap-2 text-xs text-[#A69D90]" aria-label="Breadcrumb">
+		<nav
+			class="flex flex-wrap items-center gap-2 text-xs text-[#A69D90]"
+			aria-label="Breadcrumb"
+		>
 			<a href="/" class="hover:text-[#F0B23E]">Roadmap</a>
 			<span aria-hidden="true">/</span>
-			<span class="font-mono text-[#F3EFE8]">Bab {padIndex(data.chapter.number)}</span>
+			<span class="font-mono text-[#F3EFE8]">
+				Bab {padIndex(data.chapter.number)}
+			</span>
 		</nav>
 
-		<div class="mt-4 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+		<div
+			class="mt-4 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"
+		>
 			<div class="max-w-2xl">
 				<p class="font-mono text-xs font-semibold text-[#F0B23E]">
 					{data.chapter.phaseLabel} · {data.chapter.toneStage}
@@ -236,19 +283,32 @@
 				>
 					Bab {data.chapter.number}: {data.chapter.title}
 				</h1>
-				<p class="mt-2 text-sm leading-relaxed text-[#C2B9AC]">{data.chapter.summary}</p>
+				<p class="mt-2 text-sm leading-relaxed text-[#C2B9AC]">
+					{data.chapter.summary}
+				</p>
 			</div>
 
-			<div class="w-full max-w-xs border-t border-[#2D2924] pt-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-5">
-				<div class="flex items-baseline justify-between gap-2 font-mono text-xs tabular-nums">
+			<div
+				class="w-full max-w-xs border-t border-[#2D2924] pt-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-5"
+			>
+				<div
+					class="flex items-baseline justify-between gap-2 font-mono text-xs tabular-nums"
+				>
 					<span class="text-[#C2B9AC]">
-						{stats.drillsDone}/{stats.drillsTotal}D · {stats.songsDone}/{stats.songsTotal}L · {stats.gatesDone}/{stats.gatesTotal}G
+						{stats.drillsDone}/{stats.drillsTotal}D · {stats.songsDone}/{stats.songsTotal}L
+						· {stats.gatesDone}/{stats.gatesTotal}G
 					</span>
-					<span class="font-bold text-[#34D399]">{stats.percent}%</span>
+					<span class="font-bold text-[#34D399]">
+						{stats.percent}%
+					</span>
 				</div>
-				<div class="mt-2 h-1.5 overflow-hidden bg-[#2D2924]" aria-hidden="true">
+				<div
+					class="mt-2 h-1.5 overflow-hidden bg-[#2D2924]"
+					aria-hidden="true"
+				>
 					<div
-						class="h-full transition-all duration-300 {stats.percent === 100
+						class="h-full transition-all duration-300 {stats.percent ===
+						100
 							? 'bg-[#22C55E]'
 							: 'bg-[#E5A024]'}"
 						style="width: {stats.percent}%"
@@ -293,7 +353,7 @@
 	</section>
 
 	<!-- TAB 1: Panduan Inti (Mini-Handbook) & Video Demo Teknik -->
-	{#if activeTab === 'guide'}
+	{#if activeTab === "guide"}
 		<div
 			id="chapter-panel-guide"
 			role="tabpanel"
@@ -302,22 +362,39 @@
 		>
 			<div class="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-start">
 				<section class="console-panel p-5 sm:p-6">
-					<h2 class="font-display text-lg font-bold text-[#F3EFE8]">Tujuan Bab</h2>
-					<p class="mt-2 text-sm leading-relaxed text-[#C2B9AC]">{data.chapter.handbook.goal}</p>
+					<h2 class="font-display text-lg font-bold text-[#F3EFE8]">
+						Tujuan Bab
+					</h2>
+					<p class="mt-2 text-sm leading-relaxed text-[#C2B9AC]">
+						{data.chapter.handbook.goal}
+					</p>
 
 					{#if data.chapter.handbook.toneTip}
-						<div class="mt-4 rounded-[4px] bg-[#261E11] px-4 py-3 text-xs leading-relaxed text-[#F3EFE8]">
-							<span class="font-bold text-[#F5C463]">Tips Tone & Gear: </span>
+						<div
+							class="mt-4 rounded-[4px] bg-[#261E11] px-4 py-3 text-xs leading-relaxed text-[#F3EFE8]"
+						>
+							<span class="font-bold text-[#F5C463]">
+								Tips Tone & Gear:
+							</span>
 							<span>{data.chapter.handbook.toneTip}</span>
 						</div>
 					{/if}
 
 					<div class="mt-6 border-t border-[#2D2924] pt-5">
-						<h3 class="font-display text-sm font-bold text-[#F0B23E]">Konsep Inti</h3>
-						<ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-[#C2B9AC]">
+						<h3
+							class="font-display text-sm font-bold text-[#F0B23E]"
+						>
+							Konsep Inti
+						</h3>
+						<ul
+							class="mt-3 space-y-2.5 text-sm leading-relaxed text-[#C2B9AC]"
+						>
 							{#each data.chapter.handbook.coreConcepts as point, i (i)}
 								<li class="flex items-start gap-3">
-									<span class="mt-2 h-1.5 w-1.5 shrink-0 bg-[#E5A024]" aria-hidden="true"></span>
+									<span
+										class="mt-2 h-1.5 w-1.5 shrink-0 bg-[#E5A024]"
+										aria-hidden="true"
+									></span>
 									<span>{point}</span>
 								</li>
 							{/each}
@@ -325,8 +402,14 @@
 					</div>
 
 					<div class="mt-6 border-t border-[#2D2924] pt-5">
-						<h3 class="font-display text-sm font-bold text-[#F3EFE8]">Mekanika Fisik Tangan</h3>
-						<ol class="mt-3 space-y-3 text-sm leading-relaxed text-[#C2B9AC]">
+						<h3
+							class="font-display text-sm font-bold text-[#F3EFE8]"
+						>
+							Mekanika Fisik Tangan
+						</h3>
+						<ol
+							class="mt-3 space-y-3 text-sm leading-relaxed text-[#C2B9AC]"
+						>
 							{#each data.chapter.handbook.mechanics as mech, i (i)}
 								<li class="flex items-start gap-3">
 									<span
@@ -342,21 +425,32 @@
 				</section>
 
 				<section class="console-panel p-5 sm:p-6">
-					<h2 class="font-display text-lg font-bold text-[#F3EFE8]">Kesalahan Umum & Perbaikan</h2>
+					<h2 class="font-display text-lg font-bold text-[#F3EFE8]">
+						Kesalahan Umum & Perbaikan
+					</h2>
 					<p class="mt-1 text-xs text-[#A69D90]">
-						Rujuk diagnosa cepat ini bila permainan terasa kotor, tersangkut, atau fals.
+						Rujuk diagnosa cepat ini bila permainan terasa kotor,
+						tersangkut, atau fals.
 					</p>
 
-					<div class="mt-4 divide-y divide-[#2D2924] border-t border-[#2D2924]">
+					<div
+						class="mt-4 divide-y divide-[#2D2924] border-t border-[#2D2924]"
+					>
 						{#each data.chapter.handbook.commonMistakes as mistake, i (i)}
 							<div class="py-4 last:pb-0 text-xs leading-relaxed">
-								<p class="font-semibold text-[#FCA5A5]">Gejala: {mistake.symptom}</p>
+								<p class="font-semibold text-[#FCA5A5]">
+									Gejala: {mistake.symptom}
+								</p>
 								<p class="mt-1.5 text-[#C2B9AC]">
-									<span class="font-semibold text-[#F3EFE8]">Penyebab:</span>
+									<span class="font-semibold text-[#F3EFE8]">
+										Penyebab:
+									</span>
 									{mistake.cause}
 								</p>
 								<p class="mt-1.5 text-[#34D399]">
-									<span class="font-semibold">Perbaikan:</span>
+									<span class="font-semibold">
+										Perbaikan:
+									</span>
 									{mistake.fix}
 								</p>
 							</div>
@@ -367,9 +461,11 @@
 
 			<section>
 				<div class="mb-4">
-					<h2 class="font-display text-xl font-bold text-[#F3EFE8]">Video Demo Teknik Terkurasi</h2>
+					<h2 class="font-display text-xl font-bold text-[#F3EFE8]">
+						Video Demo Teknik
+					</h2>
 					<p class="mt-1 text-xs text-[#C2B9AC]">
-						Tonton gerak fisik dari pengajar pilihan (video berbahasa Inggris; panduan dan catatan fokus tetap Bahasa Indonesia).
+						Video demo dari pengajar pilihan
 					</p>
 				</div>
 
@@ -379,7 +475,7 @@
 							title={video.title}
 							artist={video.channel}
 							tuning="Demo · {video.durationHint}"
-							focusTag="Referensi Gerak Fisik & Mekanika"
+							focusTag="Referensi gerak fisik dan mekanika tangan"
 							youtubeId={video.youtubeId}
 							whatToWatch={video.whatToWatch}
 							searchQuery={video.searchQuery}
@@ -391,7 +487,7 @@
 			<div class="flex justify-end">
 				<button
 					type="button"
-					onclick={() => (activeTab = 'drills')}
+					onclick={() => (activeTab = "drills")}
 					class="inline-flex min-h-[46px] items-center rounded-[4px] bg-[#E5A024] px-5 text-sm font-bold text-[#14110C] transition-colors hover:bg-[#F0B23E] active:bg-[#D18F1B]"
 				>
 					Buka Drill & Checklist Lulus
@@ -401,7 +497,7 @@
 	{/if}
 
 	<!-- TAB 2: Drill Inti (3-Level) & Checklist Kriteria Lulus Bab -->
-	{#if activeTab === 'drills'}
+	{#if activeTab === "drills"}
 		<div
 			id="chapter-panel-drills"
 			role="tabpanel"
@@ -409,13 +505,19 @@
 			class="space-y-8"
 		>
 			<section>
-				<div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+				<div
+					class="mb-4 flex flex-wrap items-baseline justify-between gap-2"
+				>
 					<div>
-						<h2 class="font-display text-xl font-bold text-[#F3EFE8]">
+						<h2
+							class="font-display text-xl font-bold text-[#F3EFE8]"
+						>
 							Drill Inti (3 Level per Drill)
 						</h2>
 						<p class="mt-1 text-xs text-[#C2B9AC]">
-							Mulai dari Level 1 (Dasar Lambat), lanjut Level 2 (Variasi), lalu Level 3 (Musikal). Audio preview tersedia langsung di Practice Studio.
+							Mulai dari Level 1 (Dasar Lambat), lanjut Level 2
+							(Variasi), lalu Level 3 (Musikal). Audio preview
+							tersedia langsung di Practice Studio.
 						</p>
 					</div>
 					<span class="font-mono text-xs text-[#A69D90] tabular-nums">
@@ -423,7 +525,9 @@
 					</span>
 				</div>
 
-				<div class="console-panel divide-y divide-[#2D2924] overflow-hidden">
+				<div
+					class="console-panel divide-y divide-[#2D2924] overflow-hidden"
+				>
 					{#each drillCards as { drill, idx, prog, status } (drill.id)}
 						<a
 							href="/latihan/{drill.id}"
@@ -438,11 +542,15 @@
 											? 'border-[#E5A024] bg-[#261E11] text-[#F5C463]'
 											: 'border-[#786F64] bg-[#141210] text-[#C2B9AC]'}"
 								>
-									{status === 'mastered' ? '✓' : padIndex(idx + 1)}
+									{status === "mastered"
+										? "✓"
+										: padIndex(idx + 1)}
 								</span>
 
 								<div class="min-w-0">
-									<div class="flex flex-wrap items-center gap-2">
+									<div
+										class="flex flex-wrap items-center gap-2"
+									>
 										<h3
 											class="font-display text-base font-bold text-[#F3EFE8] transition-colors group-hover:text-[#F0B23E]"
 										>
@@ -458,12 +566,15 @@
 										</span>
 									</div>
 									<p class="mt-1 text-xs text-[#A69D90]">
-										Sumber: {drill.sourceCredit} · Rentang {drill.startBpm}-{drill.targetBpm} BPM · 3 Level + Audio
+										Sumber: {drill.sourceCredit} · Rentang {drill.startBpm}-{drill.targetBpm}
+										BPM · 3 Level + Audio
 									</p>
 								</div>
 							</div>
 
-							<div class="flex shrink-0 flex-wrap items-center gap-3 pl-12 sm:justify-end sm:pl-0">
+							<div
+								class="flex shrink-0 flex-wrap items-center gap-3 pl-12 sm:justify-end sm:pl-0"
+							>
 								<div class="text-left sm:text-right">
 									<span
 										class="tag-plate inline-flex items-center border px-2 py-0.5 text-[11px] font-semibold {status ===
@@ -473,11 +584,19 @@
 												? 'border-[#E5A024] bg-[#261E11] text-[#F5C463]'
 												: 'border-[#786F64] bg-[#141210] text-[#C2B9AC]'}"
 									>
-										{getStatusLabel(status)}{status === 'mastered' ? ' ✓' : status === 'in_progress' ? ' •' : ''}
+										{getStatusLabel(status)}{status ===
+										"mastered"
+											? " ✓"
+											: status === "in_progress"
+												? " •"
+												: ""}
 									</span>
 									{#if prog?.best_bpm}
-										<p class="mt-1 font-mono text-[11px] text-[#34D399] tabular-nums">
-											PB: {prog.best_bpm}/{drill.targetBpm} BPM
+										<p
+											class="mt-1 font-mono text-[11px] text-[#34D399] tabular-nums"
+										>
+											PB: {prog.best_bpm}/{drill.targetBpm}
+											BPM
 										</p>
 									{/if}
 								</div>
@@ -495,13 +614,18 @@
 
 			<!-- Graduation Gate Checklist -->
 			<section class="console-panel p-5 sm:p-6">
-				<div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#2D2924] pb-4">
+				<div
+					class="flex flex-wrap items-center justify-between gap-3 border-b border-[#2D2924] pb-4"
+				>
 					<div>
-						<h2 class="font-display text-lg font-bold text-[#F3EFE8]">
+						<h2
+							class="font-display text-lg font-bold text-[#F3EFE8]"
+						>
 							Checklist Kriteria Lulus Bab (Rule of 5)
 						</h2>
 						<p class="mt-1 text-xs text-[#C2B9AC]">
-							Lanjut ke bab berikutnya setelah seluruh patokan objektif ini terpenuhi, bukan sekadar merasa sudah selesai membaca.
+							Pindah ke bab berikutnya setelah semua patokan
+							objektif ini terpenuhi secara konsisten.
 						</p>
 					</div>
 					<span
@@ -523,8 +647,10 @@
 							onclick={() =>
 								updateItemStatus(
 									gate.itemKey,
-									checked ? 'todo' : 'mastered',
-									checked ? 'Tanda lulus dibatalkan.' : 'Kriteria lulus ditandai selesai.'
+									checked ? "todo" : "mastered",
+									checked
+										? "Tanda lulus dibatalkan."
+										: "Kriteria lulus ditandai selesai.",
 								)}
 							class="flex min-h-[52px] w-full items-start gap-3.5 py-3.5 text-left text-sm transition-colors hover:bg-[#23201C] sm:px-3"
 						>
@@ -551,159 +677,223 @@
 	{/if}
 
 	<!-- TAB 3: Rutinitas Harian (4-Block Vertical Session Timeline) -->
-	{#if activeTab === 'routine'}
+	{#if activeTab === "routine"}
 		<div
 			id="chapter-panel-routine"
 			role="tabpanel"
 			aria-labelledby="chapter-tab-routine"
 		>
-		<section class="console-panel p-5 sm:p-6">
-			<div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#2D2924] pb-4">
-				<div>
-					<h2 class="font-display text-xl font-bold text-[#F3EFE8]">
-						Rutinitas Sesi Harian Bab {data.chapter.number}
-					</h2>
-					<p class="mt-1 text-xs text-[#C2B9AC]">
-						Alur 4 blok terarah agar durasi latihan fokus ke penguasaan teknik dan aplikasi lagu.
-					</p>
-				</div>
-				<span
-					class="tag-plate border border-[#E5A024] bg-[#261E11] px-3 py-1 font-mono text-xs font-bold text-[#F5C463] tabular-nums"
+			<section class="console-panel p-5 sm:p-6">
+				<div
+					class="flex flex-wrap items-center justify-between gap-3 border-b border-[#2D2924] pb-4"
 				>
-					Total {routineTotalMin} mnt / sesi
-				</span>
-			</div>
+					<div>
+						<h2
+							class="font-display text-xl font-bold text-[#F3EFE8]"
+						>
+							Rutinitas Sesi Harian Bab {data.chapter.number}
+						</h2>
+						<p class="mt-1 text-xs text-[#C2B9AC]">
+							Bagi satu sesi menjadi 4 blok berurutan: pemanasan,
+							teknik inti, eksplorasi, dan aplikasi lagu.
+						</p>
+					</div>
+					<span
+						class="tag-plate border border-[#E5A024] bg-[#261E11] px-3 py-1 font-mono text-xs font-bold text-[#F5C463] tabular-nums"
+					>
+						Total {routineTotalMin} mnt / sesi
+					</span>
+				</div>
 
-			<ol class="divide-y divide-[#2D2924]">
-				{#each data.chapter.routine as block (block.order)}
-					<li class="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
-						<div class="flex min-w-0 items-start gap-4">
-							<span class="shrink-0 pt-0.5 font-mono text-base font-bold text-[#F0B23E] tabular-nums">
-								{padIndex(block.order)}
-							</span>
-							<div class="min-w-0">
-								<div class="flex flex-wrap items-center gap-2.5">
-									<h3 class="font-display text-base font-bold text-[#F3EFE8]">{block.label}</h3>
-									<span
-										class="tag-plate border border-[#786F64] bg-[#141210] px-2 py-0.5 font-mono text-xs font-bold text-[#F3EFE8] tabular-nums"
+				<ol class="divide-y divide-[#2D2924]">
+					{#each data.chapter.routine as block (block.order)}
+						<li
+							class="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between"
+						>
+							<div class="flex min-w-0 items-start gap-4">
+								<span
+									class="shrink-0 pt-0.5 font-mono text-base font-bold text-[#F0B23E] tabular-nums"
+								>
+									{padIndex(block.order)}
+								</span>
+								<div class="min-w-0">
+									<div
+										class="flex flex-wrap items-center gap-2.5"
 									>
-										{padIndex(block.durationMin)} mnt
-									</span>
+										<h3
+											class="font-display text-base font-bold text-[#F3EFE8]"
+										>
+											{block.label}
+										</h3>
+										<span
+											class="tag-plate border border-[#786F64] bg-[#141210] px-2 py-0.5 font-mono text-xs font-bold text-[#F3EFE8] tabular-nums"
+										>
+											{padIndex(block.durationMin)} mnt
+										</span>
+									</div>
+									<p
+										class="mt-1.5 text-sm leading-relaxed text-[#C2B9AC]"
+									>
+										{block.focus}
+									</p>
 								</div>
-								<p class="mt-1.5 text-sm leading-relaxed text-[#C2B9AC]">{block.focus}</p>
 							</div>
-						</div>
 
-						{#if block.targetHref}
-							<div class="shrink-0 pl-8 sm:pl-0">
-								{#if block.targetHref.endsWith('#lagu')}
-									<button
-										type="button"
-										onclick={() => handleRoutineJump(block.targetHref)}
-										class="control-border inline-flex min-h-[44px] items-center bg-[#141210] px-4 text-xs font-semibold text-[#F0B23E] transition-colors hover:bg-[#23201C]"
-									>
-										{block.targetLabel ?? 'Buka Target'}
-									</button>
-								{:else}
-									<a
-										href={block.targetHref}
-										class="control-border inline-flex min-h-[44px] items-center bg-[#141210] px-4 text-xs font-semibold text-[#F0B23E] transition-colors hover:bg-[#23201C]"
-									>
-										{block.targetLabel ?? 'Buka Target'}
-									</a>
-								{/if}
-							</div>
-						{/if}
-					</li>
-				{/each}
-			</ol>
-		</section>
+							{#if block.targetHref}
+								<div class="shrink-0 pl-8 sm:pl-0">
+									{#if block.targetHref.endsWith("#lagu")}
+										<button
+											type="button"
+											onclick={() =>
+												handleRoutineJump(
+													block.targetHref,
+												)}
+											class="control-border inline-flex min-h-[44px] items-center bg-[#141210] px-4 text-xs font-semibold text-[#F0B23E] transition-colors hover:bg-[#23201C]"
+										>
+											{block.targetLabel ?? "Buka Target"}
+										</button>
+									{:else}
+										<a
+											href={block.targetHref}
+											class="control-border inline-flex min-h-[44px] items-center bg-[#141210] px-4 text-xs font-semibold text-[#F0B23E] transition-colors hover:bg-[#23201C]"
+										>
+											{block.targetLabel ?? "Buka Target"}
+										</a>
+									{/if}
+								</div>
+							{/if}
+						</li>
+					{/each}
+				</ol>
+			</section>
 		</div>
 	{/if}
 
 	<!-- TAB 4: Lagu Populer Akhir Bab (Pecahan 3 Tahap) -->
-	{#if activeTab === 'songs'}
+	{#if activeTab === "songs"}
 		<div
 			id="chapter-panel-songs"
 			role="tabpanel"
 			aria-labelledby="chapter-tab-songs"
 		>
-		<section id="lagu" class="space-y-6">
-			<div>
-				<h2 class="font-display text-xl font-bold text-[#F3EFE8]">
-					Lagu Populer Akhir Bab (Pecahan 3 Tahap)
-				</h2>
-				<p class="mt-1 text-xs text-[#C2B9AC]">
-					Ikuti Tahap 1, 2, lalu 3 pada masing-masing kartu. Jika video resmi membatasi embed, gunakan tombol Buka YouTube.
-				</p>
-			</div>
-
-			<div class="grid gap-4 md:grid-cols-2">
-				{#each data.chapter.songs as song (song.id)}
-					<YouTubeEmbedCard
-						title={song.title}
-						artist={song.artist}
-						tuning={song.tuning}
-						focusTag={song.focusTag}
-						youtubeId={song.youtubeId}
-						tabUrl={song.tabUrl ?? getSongsterrTabUrl(song.title, song.artist)}
-						chordUrl={song.chordUrl ?? getUltimateGuitarUrl(song.title, song.artist)}
-						note={song.note}
-						isBonus={song.isBonus}
-						practiceStages={song.practiceStages}
-						status={progressMap[song.itemKey]?.status ?? 'todo'}
-						onStatusChange={(next) => updateItemStatus(song.itemKey, next)}
-					/>
-				{/each}
-			</div>
-
-			{#if linkedCustomCards.length > 0}
-				<div class="border-t border-[#2D2924] pt-6">
-					<div class="mb-4 flex items-center justify-between gap-2">
-						<h3 class="font-display text-lg font-bold text-[#F3EFE8]">
-							Drill / Lagu Custom Tertaut
-						</h3>
-						<a
-							href="/custom"
-							class="inline-flex min-h-[44px] items-center px-2 text-xs font-semibold text-[#F0B23E] hover:underline"
-						>
-							Kelola Custom
-						</a>
-					</div>
-					<div class="grid gap-4 md:grid-cols-2">
-						{#each linkedCustomCards as { item, ytId } (item.id)}
-							{#if ytId}
-								<YouTubeEmbedCard
-									title={item.title}
-									artist={item.artist}
-									tuning={item.tuning}
-									focusTag="{item.kind === 'song' ? 'Lagu Custom' : 'Drill Custom'}{item.target_bpm ? ` · Target ${item.target_bpm} BPM` : ''}"
-									youtubeId={ytId}
-									studioHref={item.tab_text.trim() ? `/latihan/custom-${item.id}` : null}
-									tabUrl={item.kind === 'song' ? getSongsterrTabUrl(item.title, item.artist) : null}
-									chordUrl={item.kind === 'song' ? getUltimateGuitarUrl(item.title, item.artist) : null}
-									status={progressMap[`custom:${item.id}`]?.status ?? 'todo'}
-									onStatusChange={(next) => updateItemStatus(`custom:${item.id}`, next)}
-								/>
-							{:else}
-								<a
-									href="/latihan/custom-{item.id}"
-									class="console-panel flex min-h-[72px] items-center justify-between gap-3 p-4 transition-colors hover:border-[#786F64] hover:bg-[#23201C]"
-								>
-									<div>
-										<p class="text-sm font-bold text-[#F3EFE8]">
-											{item.artist ? `${item.artist} - ` : ''}{item.title}
-										</p>
-										<p class="mt-0.5 font-mono text-xs text-[#A69D90]">{item.tuning}</p>
-									</div>
-									<span class="text-xs font-bold text-[#F0B23E]">Buka Studio</span>
-								</a>
-							{/if}
-						{/each}
-					</div>
+			<section id="lagu" class="space-y-6">
+				<div>
+					<h2 class="font-display text-xl font-bold text-[#F3EFE8]">
+						Lagu Populer Akhir Bab (Pecahan 3 Tahap)
+					</h2>
+					<p class="mt-1 text-xs text-[#C2B9AC]">
+						Ikuti Tahap 1, 2, lalu 3 pada masing-masing kartu. Jika
+						video resmi membatasi embed, gunakan tombol Buka
+						YouTube.
+					</p>
 				</div>
-			{/if}
-		</section>
+
+				<div class="grid gap-4 md:grid-cols-2">
+					{#each data.chapter.songs as song (song.id)}
+						<YouTubeEmbedCard
+							title={song.title}
+							artist={song.artist}
+							tuning={song.tuning}
+							focusTag={song.focusTag}
+							youtubeId={song.youtubeId}
+							tabUrl={song.tabUrl ??
+								getSongsterrTabUrl(song.title, song.artist)}
+							chordUrl={song.chordUrl ??
+								getUltimateGuitarUrl(song.title, song.artist)}
+							note={song.note}
+							isBonus={song.isBonus}
+							practiceStages={song.practiceStages}
+							status={progressMap[song.itemKey]?.status ?? "todo"}
+							onStatusChange={(next) =>
+								updateItemStatus(song.itemKey, next)}
+						/>
+					{/each}
+				</div>
+
+				{#if linkedCustomCards.length > 0}
+					<div class="border-t border-[#2D2924] pt-6">
+						<div
+							class="mb-4 flex items-center justify-between gap-2"
+						>
+							<h3
+								class="font-display text-lg font-bold text-[#F3EFE8]"
+							>
+								Drill / Lagu Custom Tertaut
+							</h3>
+							<a
+								href="/custom"
+								class="inline-flex min-h-[44px] items-center px-2 text-xs font-semibold text-[#F0B23E] hover:underline"
+							>
+								Kelola Custom
+							</a>
+						</div>
+						<div class="grid gap-4 md:grid-cols-2">
+							{#each linkedCustomCards as { item, ytId } (item.id)}
+								{#if ytId}
+									<YouTubeEmbedCard
+										title={item.title}
+										artist={item.artist}
+										tuning={item.tuning}
+										focusTag="{item.kind === 'song'
+											? 'Lagu Custom'
+											: 'Drill Custom'}{item.target_bpm
+											? ` · Target ${item.target_bpm} BPM`
+											: ''}"
+										youtubeId={ytId}
+										studioHref={item.tab_text.trim()
+											? `/latihan/custom-${item.id}`
+											: null}
+										tabUrl={item.kind === "song"
+											? getSongsterrTabUrl(
+													item.title,
+													item.artist,
+												)
+											: null}
+										chordUrl={item.kind === "song"
+											? getUltimateGuitarUrl(
+													item.title,
+													item.artist,
+												)
+											: null}
+										status={progressMap[`custom:${item.id}`]
+											?.status ?? "todo"}
+										onStatusChange={(next) =>
+											updateItemStatus(
+												`custom:${item.id}`,
+												next,
+											)}
+									/>
+								{:else}
+									<a
+										href="/latihan/custom-{item.id}"
+										class="console-panel flex min-h-[72px] items-center justify-between gap-3 p-4 transition-colors hover:border-[#786F64] hover:bg-[#23201C]"
+									>
+										<div>
+											<p
+												class="text-sm font-bold text-[#F3EFE8]"
+											>
+												{item.artist
+													? `${item.artist} - `
+													: ""}{item.title}
+											</p>
+											<p
+												class="mt-0.5 font-mono text-xs text-[#A69D90]"
+											>
+												{item.tuning}
+											</p>
+										</div>
+										<span
+											class="text-xs font-bold text-[#F0B23E]"
+										>
+											Buka Studio
+										</span>
+									</a>
+								{/if}
+							{/each}
+						</div>
+					</div>
+				{/if}
+			</section>
 		</div>
 	{/if}
 

@@ -7,7 +7,7 @@ const VALID_TUNINGS = new Set<CustomTuning>(['E Standard', 'Drop D', 'Other']);
 
 export const POST: RequestHandler = async ({ request, locals }) => {
 	if (!locals.supabase || !locals.userId) {
-		return json({ error: 'Unauthorized' }, { status: 401 });
+		return json({ error: 'Sesi tidak valid. Silakan login terlebih dahulu.' }, { status: 401 });
 	}
 
 	let body: {
@@ -93,7 +93,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 export const DELETE: RequestHandler = async ({ url, locals }) => {
 	if (!locals.supabase || !locals.userId) {
-		return json({ error: 'Unauthorized' }, { status: 401 });
+		return json({ error: 'Sesi tidak valid. Silakan login terlebih dahulu.' }, { status: 401 });
 	}
 
 	const id = url.searchParams.get('id')?.trim();

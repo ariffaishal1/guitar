@@ -9,10 +9,10 @@ export const bab06: Chapter = {
 	shortTitle: '5 Pentatonic & Phrasing',
 	toneStage: 'Lead Overdrive',
 	summary:
-		'Hancurkan "penjara Box 1": kuasai seluruh 5 posisi pentatonic sepanjang neck, tambahkan gigitan Blues Scale (♭5), dan bentuk solo bernapas seperti penyanyi.',
+		'Keluar dari batas Box 1 dengan menghubungkan 5 posisi pentatonic sepanjang neck, lalu tambahkan Blues Scale (♭5) dan phrasing yang punya jeda napas.',
 	tunings: ['E Standard'],
 	handbook: {
-		goal: 'Membebaskanmu bergerak mulus dari fret 0 sampai fret 17 dalam satu kunci yang sama sambil membuat setiap kalimat solo terasa bercerita, bukan sekadar lari skala.',
+		goal: 'Bergerak leluasa dari fret 0 sampai fret 17 dalam satu kunci sambil menyusun kalimat solo yang terstruktur dan punya ruang bernapas.',
 		toneTip:
 			'Gunakan pickup Neck untuk frase lambat yang hangat dan pindah ke Bridge saat masuk nada klimaks/rake agresif.',
 		coreConcepts: [
@@ -21,15 +21,15 @@ export const bab06: Chapter = {
 			'Vocal Phrasing (Guthrie Govan): bayangkan kamu sedang menyanyi. Beri jeda napas di antara kalimat, ulangi motif pendek dengan variasi akhir, dan hindari menumpuk nada tanpa henti.'
 		],
 		mechanics: [
-			'Hafalkan 5 posisi pentatonic melalui "Pola Rumah" root-nya; jangan hafal 12 nada sekaligus. Sambungkan 2 kotak secara diagonal melintasi 3 senar.',
-			'Pre-bend: dorong senar naik ke target DULU sebelum dipetik, lalu turunkan perlahan untuk efek suara meratap.',
+			'Hafalkan 5 posisi pentatonic lewat titik root masing-masing; jangan hafal 12 nada sekaligus. Sambungkan 2 kotak secara diagonal melintasi 3 senar.',
+			'Pre-bend: dorong senar naik ke target lebih dulu sebelum dipetik, lalu turunkan perlahan untuk efek suara meratap.',
 			'Rake: seret pick ringan melewati 2–3 senar atas yang teredam telapak kanan sebelum mendarat tegas pada 1 nada lead utama.'
 		],
 		commonMistakes: [
 			{
 				symptom: 'Solo terdengar bertele-tele dan bikin bosan dalam 10 detik.',
 				cause: 'Mengisi setiap detik kosong dengan nada tanpa jeda dan tanpa pengulangan motif.',
-				fix: 'Terapkan aturan 2 detik: setiap kali selesai 1 kalimat pendek, DIAM penuh 2 ketukan sebelum menjawab dengan kalimat kedua.'
+				fix: 'Terapkan aturan 2 detik: setiap selesai 1 kalimat pendek, diam penuh 2 ketukan sebelum menjawab dengan kalimat kedua.'
 			},
 			{
 				symptom: 'Hafal 5 kotak secara terpisah tapi macet saat berpindah di tengah solo.',
@@ -214,7 +214,7 @@ E |-------------------------------|`,
 					startBpm: 82,
 					targetBpm: 120,
 					defaultSubdivision: '1/8',
-					tip: 'Inilah area emas untuk solo akhir lagu rock & metal: energi nada tinggi yang memotong mix band.',
+					tip: 'Area fret 12–17 ini cocok untuk solo akhir lagu rock dan metal karena nadanya menembus mix band.',
 					fretboard: {
 						tuning: 'E Standard',
 						minFret: 11,
@@ -261,10 +261,10 @@ E |--------------------------------|`,
 			targetBpm: 115,
 			defaultSubdivision: 'triplet',
 			whyItMatters:
-				'Solo rock terasa "dingin" kalau hanya menekan nada datar. Rake, pre-bend, dan blue note memberi sikap/karakter khas Metallica, Slash, dan J-Rock.',
+				'Solo rock terdengar datar kalau hanya menekan nada lurus. Rake, pre-bend, dan blue note memberi aksen khas Metallica, Slash, dan J-Rock.',
 			stepByStep: [
 				'Tambahkan nada ♭5 (fret 8 senar G pada A Blues Scale) sebagai nada lewat (passing note), bukan tempat berhenti lama.',
-				'Pre-bend: dorong fret 7 G naik setara fret 9 SEBELUM dipetik, lalu turunkan mulus kembali ke fret 7.',
+				'Pre-bend: dorong fret 7 G naik setara fret 9 terlebih dulu sebelum dipetik, lalu turunkan mulus kembali ke fret 7.',
 				'Double-stop: petik senar G dan B bersamaan (fret 5) untuk suara tebal penuh energi.'
 			],
 			diagnostics: [
@@ -281,7 +281,7 @@ E |--------------------------------|`,
 					startBpm: 68,
 					targetBpm: 96,
 					defaultSubdivision: '1/8',
-					tip: 'Fokus pada warna nakal fret 8 (Eb) di antara fret 7 (D) dan fret 9 (E). Meluncur cepat!',
+					tip: 'Fokus pada warna tegang fret 8 (Eb) di antara fret 7 (D) dan fret 9 (E), lalu langsung meluncur cepat ke nada tujuan.',
 					fretboard: {
 						tuning: 'E Standard',
 						minFret: 4,
@@ -402,10 +402,10 @@ E |--------------------------|`,
 			targetBpm: 112,
 			defaultSubdivision: '1/8',
 			whyItMatters:
-				'Penonton mengingat melodi sederhana yang diulang & dikembangkan, bukan 50 nada cepat acak. Ini kunci membuat solomu terdengar seperti lagu.',
+				'Pendengar lebih mudah mengingat melodi sederhana yang diulang dan dikembangkan daripada rentetan nada cepat tanpa arah.',
 			stepByStep: [
-				'Buat "Pertanyaan" 3 nada (akhir bukan di Root) lalu DIAM 1–2 ketukan.',
-				'Ulangi ritme yang sama untuk "Jawaban" dan akhiri di Root A agar terasa pulang.',
+				'Buat frasa tanya 3 nada yang berhenti bukan di Root, lalu beri jeda diam 1–2 ketukan.',
+				'Ulangi ritme yang sama untuk frasa jawab dan akhiri di Root A agar terasa pulang.',
 				'Mainkan kalimat pertama pelan dan kalimat kedua lebih kuat (dinamika).'
 			],
 			diagnostics: [
@@ -538,7 +538,7 @@ E |-----------------------------------|`,
 			title: "Driver's High",
 			artist: "L'Arc~en~Ciel",
 			tuning: 'E Standard',
-			focusTag: 'Upbeat J-Rock Riff & Vocal Lead Solo',
+			focusTag: 'Riff J-Rock upbeat dan solo lead vokal',
 			youtubeId: 'bzuuxp7dsxQ',
 			practiceStages: [
 				{
@@ -568,7 +568,7 @@ E |-----------------------------------|`,
 			title: 'Seek & Destroy',
 			artist: 'Metallica',
 			tuning: 'E Standard',
-			focusTag: 'Rite-of-Passage Metal Solo (Blues/Pentatonic)',
+			focusTag: 'Solo metal klasik berbasis blues dan pentatonik',
 			youtubeId: 'VQ6ZD8v2DCU',
 			practiceStages: [
 				{

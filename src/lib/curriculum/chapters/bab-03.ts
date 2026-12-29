@@ -9,7 +9,7 @@ export const bab03: Chapter = {
 	shortTitle: 'Palm Muting & Groove',
 	toneStage: 'Overdrive → Crunch Metal',
 	summary:
-		'Rahasia gitaris rhythm terdengar buas bukan karena gain maksimal, tapi ketepatan palm muting, hitungan sinkopasi, dan stamina downpicking yang terkunci metronom.',
+		'Riff rhythm terdengar ketat lewat kontrol palm muting, akurasi sinkopasi, dan stamina downpicking yang mengunci metronom.',
 	tunings: ['E Standard'],
 	handbook: {
 		goal: 'Menjadikan tangan kananmu seperti mesin drum: setiap chug rapat, setiap aksen open meledak tepat waktu, dan groove tidak meleset saat bermain bersama band.',
@@ -17,11 +17,11 @@ export const bab03: Chapter = {
 			'Gunakan pick tebal minimal 0.88–1.14 mm dengan ujung lancip (Jazz III / Tortex Sharp) agar chug palm mute terdengar snappy dan tidak lembek.',
 		coreConcepts: [
 			'Sweet spot palm muting berada tepat di garis saddle bridge: geser 2 mm maju terlalu mendem (thud mati), 2 mm mundur terlalu liar (open).',
-			'Sinkopasi & upbeat: menaruh aksen di hitungan "&" (off-beat) atau setelah 16th rest adalah rahasia groove Metallica, MCR, dan musik rock/metal yang menghentak.',
+			'Sinkopasi dan upbeat: menaruh aksen di hitungan "&" (off-beat) atau setelah 16th rest membentuk dorongan groove khas Metallica, MCR, dan musik rock/metal.',
 			'Latihan metronom di beat 2 & 4 (seperti snare drum) memaksa jam internalmu bekerja aktif, jauh lebih efektif daripada klik di setiap ketukan 1-2-3-4.'
 		],
 		mechanics: [
-			'Tekanan telapak kanan saat palm mute harus RINGAN, hanya cukup memotong ekor getaran berlebih sambil membiarkan pitch nada tetap terdengar jelas.',
+			'Tekanan telapak kanan saat palm mute cukup ringan, sekadar memotong ekor getaran berlebih sambil membiarkan pitch nada tetap terdengar jelas.',
 			'Untuk transisi PM → Open, cukup angkat pergelangan kanan sedikit seperti engsel pintu (2–3 mm), jangan mengangkat seluruh lengan.',
 			'Downpicking cepat (ala Enter Sandman / Helena): gunakan rotasi pergelangan tangan kecil dari siku yang rileks, hindari menggenggam pick seperti palu.'
 		],
@@ -286,7 +286,7 @@ E |-0-0-0-0---1-0---0-0-0---3--|`,
 			stepByStep: [
 				'Hitung keras "1 e & a 2 e & a" sambil kaki mengetuk stabil di 1-2-3-4.',
 				'Pada aksen upbeat (hitungan "&"), pastikan nada jatuh tepat di tengah dua ketukan metronom.',
-				'Gunakan telapak kanan untuk memotong suara pada tanda istirahat (staccato), karena diam adalah bagian dari ritme!'
+				'Gunakan telapak kanan untuk memotong suara pada tanda istirahat (staccato), karena jeda diam adalah bagian dari ritme.'
 			],
 			diagnostics: [
 				{
@@ -307,7 +307,7 @@ E |-0-0-0-0---1-0---0-0-0---3--|`,
 					startBpm: 72,
 					targetBpm: 100,
 					defaultSubdivision: '1/8',
-					tip: 'Kunci hitungan: 1 (diam) & (MAIN!) 2 (diam) & (MAIN!).',
+					tip: 'Kunci hitungan: 1 (diam), & (petik), 2 (diam), & (petik).',
 					fretboard: {
 						tuning: 'E Standard',
 						minFret: 0,
@@ -576,7 +576,7 @@ E |-0---------3-0-2-|`,
 			title: 'Enter Sandman',
 			artist: 'Metallica',
 			tuning: 'E Standard',
-			focusTag: 'Heavy Palm Muting & Tight Groove',
+			focusTag: 'Palm muting berat dan groove rapat',
 			youtubeId: 'CD-E-LDc384',
 			practiceStages: [
 				{
@@ -606,7 +606,7 @@ E |-0---------3-0-2-|`,
 			title: 'Helena',
 			artist: 'My Chemical Romance',
 			tuning: 'E Standard',
-			focusTag: 'Octave Chords & Fast Downpicking Chugs',
+			focusTag: 'Octave chord dan downpicking chug cepat',
 			youtubeId: 'UCCyoocDxBA',
 			practiceStages: [
 				{

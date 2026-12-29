@@ -9,7 +9,7 @@ export const bab09: Chapter = {
 	shortTitle: 'Chord Tones & Harmonies',
 	toneStage: 'Modern Metal Lead',
 	summary:
-		'Naikkan level improvisasi dari "main scale" menjadi "main musik": target nada chord saat progresi berubah, kuasai warna gelap Harmonic Minor/Dorian, dan buat harmoni gitar kembar (interval 3rd).',
+		'Arahkan improvisasi langsung ke nada chord saat progresi berubah, lalu padukan nuansa Harmonic Minor/Dorian dengan harmoni gitar kembar interval 3rd.',
 	tunings: ['E Standard', 'Drop D'],
 	handbook: {
 		goal: 'Membuat setiap solo dan melodi terdengar langsung menyatu dengan lagu, seperti Avenged Sevenfold, My Chemical Romance, Muse, BVB, dan Pierce The Veil.',
@@ -17,17 +17,17 @@ export const bab09: Chapter = {
 			'Untuk bagian harmoni gitar kembar, kurangi sedikit gain dan jaga delay minimal agar interval 3rd terdengar jernih dan tidak muddy.',
 		coreConcepts: [
 			'Chord-Tone Targeting (Troy Stetina & Guthrie Govan): nada scale apa pun boleh lewat, tetapi mendaratlah pada nada chord (1, 3, atau 5) tepat saat chord berpindah di ketukan 1.',
-			'Harmonic Minor: ambil Natural Minor lalu naikkan nada ke-7 sebesar ½ nada (contoh di D Minor: C → C#). Hanya 1 nada berubah, langsung memberi rasa dramatis gotik/neoklasikal!',
+			'Harmonic Minor: ambil Natural Minor lalu naikkan nada ke-7 sebesar ½ nada (contoh di D Minor: C → C#). Perubahan 1 nada itu langsung memberi warna dramatis gotik dan neoklasikal.',
 			'Dual-Guitar Harmony (3rd diatonic): suara gitar kembar khas A7X/BVB/PTV dibuat dengan menumpuk nada ke-3 di atas melodi utama dalam tangga nada yang sama.'
 		],
 		mechanics: [
-			'Trik mudah Harmonic Minor di gitar: kapan pun kamu melihat nada Root D, nada ½ fret di bawahnya (C#) adalah "tombol ajaib" yang menarik telinga kembali ke Root!',
+			'Trik cepat Harmonic Minor di gitar: kapan pun kamu melihat nada Root D, nada 1 fret (½ nada) di bawahnya (C#) menarik telinga kuat kembali ke Root.',
 			'Saat bermain harmoni 3rd di senar G & B: ingat jarak senar G ke B adalah Major 3rd, sehingga bentuk intervalnya sedikit bergeser dibanding pasangan senar lain.',
 			'Latih target chord tone dengan bernyanyi pelan untuk merasakan ketegangan sebelum mendarat tepat di nada 3rd (karakter minor/mayor).'
 		],
 		commonMistakes: [
 			{
-				symptom: 'Solo terdengar "mengambang" meski seluruh nadanya sudah benar di scale.',
+				symptom: 'Solo terdengar mengambang meski seluruh nadanya sudah benar di scale.',
 				cause: 'Mengabaikan perubahan chord di belakang solo.',
 				fix: 'Berhenti sejenak di setiap ketukan 1 dan pastikan nada panjangmu termasuk dalam triad chord yang sedang berbunyi.'
 			},
@@ -114,17 +114,17 @@ export const bab09: Chapter = {
 			targetBpm: 112,
 			defaultSubdivision: '1/8',
 			whyItMatters:
-				'Inilah rahasia mengapa solo Brian May, Marty Friedman, dan Synyster Gates terdengar jenius meski nadanya sering tidak terlalu cepat.',
+				'Mendarat tepat di nada chord membuat solo Brian May, Marty Friedman, dan Synyster Gates terdengar menyatu dengan iringan meski tidak selalu dimainkan cepat.',
 			stepByStep: [
 				'Progresi contoh: Am → F → C → E (semua 1 ketukan penuh di Level 1).',
-				'Pada setiap pergantian chord, pastikan nada panjang jatuh di nada 3rd chord tersebut, misalnya C pada Am, A pada F, E pada C, dan G# pada E!',
+				'Pada setiap pergantian chord, pastikan nada panjang jatuh di nada 3rd chord tersebut, misalnya C pada Am, A pada F, E pada C, dan G# pada E.',
 				'Tambahkan nada lewat pentatonik di antara nada target pada Level 3.'
 			],
 			diagnostics: [
 				{
 					symptom: 'Bingung mencari nada G# saat masuk chord E mayor di kunci A minor.',
 					cause: 'Belum terbiasa menaikkan G (fret 8 B) menjadi G# (fret 9 B).',
-					fix: 'Hafalkan: pada kunci A minor, nada G# adalah "magnet" yang langsung menarik ke Root A.'
+					fix: 'Hafalkan: pada kunci A minor, nada G# langsung menarik pendengaran menuju Root A.'
 				}
 			],
 			levels: [
@@ -134,12 +134,12 @@ export const bab09: Chapter = {
 					startBpm: 68,
 					targetBpm: 92,
 					defaultSubdivision: '1/4',
-					tip: 'Dengarkan perubahan emosi dramatis saat masuk G# (fret 9 B) pada chord E!',
+					tip: 'Dengarkan perubahan emosi saat masuk nada G# (fret 9 B) di atas chord E.',
 					fretboard: {
 						tuning: 'E Standard',
 						minFret: 4,
 						maxFret: 11,
-						caption: 'Nada Target di Senar G & B: G5(C) → G10(F) → B8? (C=G5, A=G7/B10, G#=B9)',
+						caption: 'Nada Target 3rd di Senar G & B: G5 (C), B10 (A), B5 (E), B9 (G#)',
 						markers: [
 							{ string: 3, fret: 5, finger: 1, label: 'C' },
 							{ string: 2, fret: 10, isRoot: true, finger: 4, label: 'A' },
@@ -406,11 +406,11 @@ D |-----------------------------|`,
 			targetBpm: 130,
 			defaultSubdivision: '1/8',
 			whyItMatters:
-				'Inilah bunyi ikonik yang langsung mengangkat lagu metalcore, melodic metal, dan J-Rock (A7X, BVB, PTV, Iron Maiden) terdengar megah seperti orkestra gitar.',
+				'Harmoni dua gitar interval 3rd memberi lapisan melodi tebal yang banyak dipakai A7X, BVB, PTV, dan Iron Maiden.',
 			stepByStep: [
 				'Pelajari melodi utama (Lead 1) di senar G dulu sampai lancar.',
 				'Tambahkan garis harmoni 3rd diatonic (Lead 2) tepat di senar B.',
-				'Saat merekam di HP/DAW atau main bareng teman: 1 gitar memainkan Lead 1, 1 gitar memainkan Lead 2!'
+				'Saat merekam di HP/DAW atau main bareng teman: 1 gitar memainkan Lead 1, 1 gitar memainkan Lead 2.'
 			],
 			diagnostics: [
 				{
@@ -496,11 +496,11 @@ D |------------------------------------|`,
 				},
 				{
 					level: 3,
-					title: 'Musikal: Double-Stop Twin Harmony (1 Gitar!)',
+					title: 'Musikal: Double-Stop Twin Harmony (1 Gitar)',
 					startBpm: 76,
 					targetBpm: 130,
 					defaultSubdivision: '1/8',
-					tip: 'Mainkan Lead 1 + Lead 2 bersamaan. Dengarkan langsung audio preview-nya untuk merasakan aura epik A7X!',
+					tip: 'Mainkan Lead 1 dan Lead 2 bersamaan. Dengarkan audio preview untuk mengecek keselarasan interval 3rd gaya A7X.',
 					fretboard: {
 						tuning: 'Drop D',
 						minFret: 5,
@@ -552,7 +552,7 @@ D |-----------------------------------|`,
 			title: 'Nightmare',
 			artist: 'Avenged Sevenfold',
 			tuning: 'Drop D',
-			focusTag: 'Harmonic Minor Vibe & Modern Metal Lead',
+			focusTag: 'Nuansa Harmonic Minor dan lead metal modern',
 			youtubeId: '94bGzWyHbu0',
 			practiceStages: [
 				{
@@ -582,7 +582,7 @@ D |-----------------------------------|`,
 			title: 'Dead!',
 			artist: 'My Chemical Romance',
 			tuning: 'E Standard',
-			focusTag: 'Hard Rock Solo Arpeggio & Target Notes',
+			focusTag: 'Solo arpeggio hard rock dan target nada chord',
 			youtubeId: 'kU8j87fKB6g',
 			practiceStages: [
 				{

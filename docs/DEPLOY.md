@@ -1,4 +1,4 @@
-# Panduan Setup Supabase & Deploy Vercel — FretForge
+# Panduan Setup Supabase & Deploy Vercel: FretForge
 
 Panduan langkah demi langkah untuk menyiapkan database **Supabase** (region Singapore `ap-southeast-1`, akun tunggal privat) dan men-deploy **FretForge** ke **Vercel** (region `sin1`, Node `22.x`).
 
@@ -7,7 +7,7 @@ Panduan langkah demi langkah untuk menyiapkan database **Supabase** (region Sing
 ## 1. Setup Proyek Supabase
 
 1. **Buat proyek baru** di [Supabase Dashboard](https://supabase.com/dashboard):
-   - Pilih region **Southeast Asia (Singapore) — `ap-southeast-1`** agar selaras dengan region fungsi Vercel (`sin1`).
+   - Pilih region **Southeast Asia (Singapore), `ap-southeast-1`** agar selaras dengan region fungsi Vercel (`sin1`).
    - Simpan password database di tempat aman.
 
 2. **Tutup registrasi publik**:
@@ -61,7 +61,7 @@ Panduan langkah demi langkah untuk menyiapkan database **Supabase** (region Sing
    ```json
    { "ok": true, "supabaseConfigured": true, "previewMode": false }
    ```
-5. Buka `http://localhost:5173` — seharusnya otomatis diarahkan ke `/login`. Masuk memakai akun pemilik, lalu coba ubah status drill atau simpan log BPM dan refresh halaman untuk memastikan data tersimpan di Supabase.
+5. Buka `http://localhost:5173`; halaman akan otomatis diarahkan ke `/login`. Masuk memakai akun pemilik, lalu coba ubah status drill atau simpan log BPM dan refresh halaman untuk memastikan data tersimpan di Supabase.
 
 ---
 
@@ -69,7 +69,7 @@ Panduan langkah demi langkah untuk menyiapkan database **Supabase** (region Sing
 
 > Direktori proyek saat ini belum diinisialisasi sebagai repository Git. Pilih salah satu opsi deploy di bawah.
 
-### Opsi A — Deploy via GitHub + Vercel Dashboard (Direkomendasikan)
+### Opsi A: Deploy via GitHub + Vercel Dashboard (Direkomendasikan)
 
 1. Inisialisasi Git dan push ke repository privat GitHub:
    ```bash
@@ -94,7 +94,7 @@ Panduan langkah demi langkah untuk menyiapkan database **Supabase** (region Sing
 
 4. Klik **Deploy**.
 
-### Opsi B — Deploy via Vercel CLI
+### Opsi B: Deploy via Vercel CLI
 
 ```bash
 npx vercel login
@@ -128,5 +128,5 @@ npx vercel --prod
    - Ubah status **Checklist Kriteria Lulus Bab** di `/bab/...` lalu refresh → status tetap tersimpan.
    - Simpan **Log BPM** dan catatan di `/latihan/...` lalu refresh → nilai PB dan sparkline tetap muncul.
    - Tambah dan hapus 1 item di `/custom` → data tersinkron dan bersih setelah dihapus.
-5. Jika ada halaman gagal memuat data dari Supabase, cek **Vercel Dashboard → Logs (Runtime Logs)** — setiap error query sudah dicatat jelas dengan prefix `[route ...]` atau `[api/...]`.
+5. Jika ada halaman gagal memuat data dari Supabase, cek **Vercel Dashboard → Logs (Runtime Logs)** karena setiap error query sudah dicatat jelas dengan prefix `[route ...]` atau `[api/...]`.
 6. Buka tab baru di HP/perangkat lain, login ke URL yang sama → pastikan progres tersinkron lintas perangkat.

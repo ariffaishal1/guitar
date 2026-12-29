@@ -9,25 +9,25 @@ export const bab07: Chapter = {
 	shortTitle: 'Alternate Picking',
 	toneStage: 'Hard Rock → High-Gain Lead',
 	summary:
-		'Berhenti menabrak "tembok kecepatan". Pahami geometri escape motion (USX/DSX Troy Grady), kuasai pola 6-nada Paul Gilbert, dan terapkan speed bursts & micro-chunking.',
+		'Atasi batas kecepatan picking lewat geometri escape motion (USX/DSX Troy Grady) serta latihan 6-nada Paul Gilbert, speed bursts, dan micro-chunking.',
 	tunings: ['E Standard'],
 	handbook: {
-		goal: 'Mencapai picking cepat, tajam, dan sinkron sempurna di lintas senar tanpa nyeri pergelangan tangan dengan memperbaiki geometri pick, bukan memaksa otot.',
+		goal: 'Membangun alternate picking yang cepat, tajam, dan sinkron di lintas senar tanpa nyeri pergelangan lewat perbaikan geometri pick.',
 		toneTip:
-			'Latih alternate picking dengan gain SEDANG atau bahkan clean sekali seminggu agar tidak ada kesalahan sinkronisasi yang tertutup distorsi.',
+			'Latih alternate picking dengan gain sedang atau clean sekali seminggu agar kesalahan sinkronisasi tidak tertutup distorsi.',
 		coreConcepts: [
 			'Pickslanting / Escape Motion (Troy Grady): jika pick berjalan datar lurus, ujungnya akan terperangkap di antara dua senar ("garage spike"). Memiringkan bidang pick tipis membuat upstroke (DSX/DWPS) atau downstroke (USX/UWPS) otomatis keluar bebas di atas senar.',
 			'Speed Bursts (Bernth & Ben Eller): menaikkan metronom +2 BPM terus-menerus sering melatih ketegangan. Sebaliknya, melompat ke tempo target untuk hanya 4–6 nada lalu langsung rileks melatih sistem saraf merasakan gerakan cepat yang benar.',
-			'Micro-Chunking: jika 1 bagian tersendat di nada ke-7, ulangi HANYA nada 6–7–8 sampai 5× bersih berturut-turut; jangan ulang seluruh bar dari awal.'
+			'Micro-Chunking: jika 1 bagian tersendat di nada ke-7, ulangi khusus nada 6–7–8 sampai 5× bersih berturut-turut; jangan ulang seluruh bar dari awal.'
 		],
 		mechanics: [
 			'Hanya ujung sangat tipis pick (~1 mm) yang menyentuh senar; makin dalam pick masuk, makin besar hambatan dan makin lambat perpindahan.',
-			'Gunakan Downward Pickslanting (ujung atas pick sedikit mengarah ke bawah/lantai) pada pola 2NPS (pentatonik) supaya setiap UPSTROKE bebas melompat ke senar berikutnya.',
+			'Gunakan Downward Pickslanting (ujung atas pick sedikit mengarah ke lantai) pada pola 2NPS (pentatonik) supaya setiap upstroke bebas melompat ke senar berikutnya.',
 			'Pada pola Paul Gilbert 6-note (3 nada per senar + outside crossing), perhatikan ketukan 1 selalu jatuh stabil dan gerakan pergelangan tetap kompak.'
 		],
 		commonMistakes: [
 			{
-				symptom: 'Pick terasa "nyangkut" atau bunyi srek tepat saat pindah senar.',
+				symptom: 'Pick terasa tersangkut atau bunyi srek tepat saat pindah senar.',
 				cause: 'Tidak ada jalur keluar (escape path) karena pick bergerak terlalu datar di antara senar.',
 				fix: 'Rekam video close-up tangan kanan dari ujung bridge dengan HP lalu terapkan sudut kemiringan ringan (pickslanting).'
 			},
@@ -119,7 +119,7 @@ export const bab07: Chapter = {
 			targetBpm: 160,
 			defaultSubdivision: '1/16',
 			whyItMatters:
-				'Membiasakan tangan kanan dan kiri sinkron di 1 senar dulu menghilangkan 70% masalah sloppiness sebelum kamu menambah kerumitan pindah senar.',
+				'Membiasakan tangan kanan dan kiri sinkron di 1 senar dulu menyelesaikan sebagian besar sumber ketidakrapian sebelum kamu menambah kerumitan pindah senar.',
 			stepByStep: [
 				'Mainkan 1 ketukan 1/8 santai diikuti ledakan 4 nada 1/16 lalu langsung rileks.',
 				'Gunakan hanya ~1 mm ujung pick, karena gerakan kecil jauh lebih akurat.',
@@ -277,7 +277,7 @@ E |-------------------------------------|`,
 			targetBpm: 145,
 			defaultSubdivision: 'triplet',
 			whyItMatters:
-				'Salah satu latihan alternate picking paling terkenal di dunia karena memaksa kedua tangan mengatasi perpindahan senar di kecepatan shred tanpa tersandung.',
+				'Latihan klasik dari Paul Gilbert ini menguji sinkronisasi kedua tangan saat melintasi senar pada tempo cepat.',
 			stepByStep: [
 				'Gunakan jari 1-2-4 di senar B (5-7-8) dan jari 1-3-4 di senar e (5-7-8).',
 				'Pola 6 nada: e5(D) → B8(U) → B7(D) → B5(U) → B7(D) → B8(U) lalu ulangi.',
@@ -426,9 +426,9 @@ E |-------------------------|`,
 			targetBpm: 150,
 			defaultSubdivision: '1/16',
 			whyItMatters:
-				'Pola 2 nada per senar (pentatonik) membalik perpindahan senar tiap dua ketukan. Menguasai Downward Pickslanting menjamin solo rock/metalmu tidak pernah nyangkut.',
+				'Pola 2 nada per senar (pentatonik) membalik arah pindah senar tiap dua ketukan. Downward Pickslanting memberi jalur keluar yang bersih saat melompat ke senar berikutnya.',
 			stepByStep: [
-				'Miringkan pick ke bawah (Downward Pickslanting) sehingga setiap UPSTROKE bebas melayang keluar dari senar.',
+				'Miringkan pick ke bawah (Downward Pickslanting) sehingga setiap upstroke bebas melayang keluar dari senar.',
 				'Paksa strict alternate picking (D-U-D-U); jangan menyelipkan sweep/economy picking saat latihan ini.',
 				'Uji 1 pasang senar (D→G) sampai halus baru lanjut melintasi 4 senar.'
 			],
@@ -484,7 +484,7 @@ E |-----------------|`,
 					startBpm: 84,
 					targetBpm: 128,
 					defaultSubdivision: '1/16',
-					tip: 'Seluruh pola turun ke senar tipis adalah jalur ideal DWPS, karena upstroke terakhir tiap senar selalu lolos!',
+					tip: 'Seluruh pola turun ke senar tipis cocok untuk jalur DWPS karena upstroke terakhir di tiap senar selalu lolos ke atas.',
 					fretboard: {
 						tuning: 'E Standard',
 						minFret: 4,
@@ -586,7 +586,7 @@ E |---------------------------------|`,
 			title: 'Plug In Baby',
 			artist: 'Muse',
 			tuning: 'E Standard',
-			focusTag: 'Cross-String Alternate Picking (Harmonic Minor)',
+			focusTag: 'Alternate picking lintas senar (Harmonic Minor)',
 			youtubeId: 'dbB-mICjkQM',
 			practiceStages: [
 				{
@@ -616,7 +616,7 @@ E |---------------------------------|`,
 			title: 'Ready Steady Go',
 			artist: "L'Arc~en~Ciel",
 			tuning: 'E Standard',
-			focusTag: 'High-Energy Alternate Picking & Sync',
+			focusTag: 'Alternate picking tempo tinggi dan sinkronisasi',
 			youtubeId: 'NZdjDUjzUiQ',
 			practiceStages: [
 				{
@@ -646,7 +646,7 @@ E |---------------------------------|`,
 			title: 'Master of Puppets',
 			artist: 'Metallica',
 			tuning: 'E Standard',
-			focusTag: 'Downpicking Stamina & Fast Lead Alternate',
+			focusTag: 'Stamina downpicking dan alternate lead cepat',
 			youtubeId: 'xnKhsTXoKCI',
 			practiceStages: [
 				{

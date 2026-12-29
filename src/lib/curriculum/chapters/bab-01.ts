@@ -9,7 +9,7 @@ export const bab01: Chapter = {
 	shortTitle: 'Reset & Muting Dasar',
 	toneStage: 'Clean → Crunch',
 	summary:
-		'Lepas kebiasaan menekan senar terlalu keras dari gitar akustik, bangun sistem redam dua tangan di gain tinggi, dan atur tone dasar agar jernih di band.',
+		'Lepas kebiasaan menekan senar terlalu keras dari gitar akustik dan biasakan redam dua tangan supaya suara tetap bersih di gain tinggi maupun setelan band.',
 	tunings: ['E Standard'],
 	handbook: {
 		goal: 'Mengubah refleks tangan dari gitar akustik (tekan kuat + petik lebar) menjadi kontrol presisi gitar elektrik yang senyap saat diam dan bersih saat berbunyi di distorsi.',
@@ -135,7 +135,7 @@ export const bab01: Chapter = {
 				{
 					symptom: 'Ada bunyi open string E/B saat berpindah fret.',
 					cause: 'Jari kiri dilepas menyentak ke atas (ghost pull-off).',
-					fix: 'Latih gerakan "lepas tekanan tapi tetap menyentuh senar" secara lambat sebelum naik BPM.'
+					fix: 'Latih gerakan melepas tekanan tanpa mengangkat jari dari senar secara lambat sebelum naik BPM.'
 				}
 			],
 			levels: [
@@ -291,7 +291,7 @@ E |-0--0--x--x--3--3--x--5--|`,
 				{
 					symptom: 'Suara senar berubah terlalu tajam/keras seperti di-bend.',
 					cause: 'Kebiasaan tekanan akustik masih terbawa.',
-					fix: 'Kurangi kekuatan jepitan sampai terasa "mengambang ringan" tepat di belakang fret wire.'
+					fix: 'Kurangi kekuatan jepitan sampai jari terasa ringan tepat di belakang fret wire.'
 				}
 			],
 			levels: [
@@ -583,7 +583,7 @@ E |-3-----------------x-x--3--3--3--3-------|`,
 			title: 'Creep',
 			artist: 'Radiohead',
 			tuning: 'E Standard',
-			focusTag: 'Clean Arpeggio → Crunch & Dead Chug',
+			focusTag: 'Clean arpeggio ke crunch dan dead chug',
 			youtubeId: 'XFkzRNyygfk',
 			practiceStages: [
 				{
@@ -613,7 +613,7 @@ E |-3-----------------x-x--3--3--3--3-------|`,
 			title: 'Smells Like Teen Spirit',
 			artist: 'Nirvana',
 			tuning: 'E Standard',
-			focusTag: 'Power Chords & Left-Hand Muting',
+			focusTag: 'Power chord dan left-hand muting',
 			youtubeId: 'hTWKbfoikeg',
 			practiceStages: [
 				{

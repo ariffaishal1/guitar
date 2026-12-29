@@ -7,7 +7,7 @@ const VALID_TUNINGS = new Set<CustomTuning>(['E Standard', 'Drop D', 'Other']);
 
 export const PATCH: RequestHandler = async ({ params, request, locals }) => {
 	if (!locals.supabase || !locals.userId) {
-		return json({ error: 'Unauthorized' }, { status: 401 });
+		return json({ error: 'Sesi tidak valid. Silakan login terlebih dahulu.' }, { status: 401 });
 	}
 
 	let body: {
@@ -94,7 +94,7 @@ export const PATCH: RequestHandler = async ({ params, request, locals }) => {
 
 export const DELETE: RequestHandler = async ({ params, locals }) => {
 	if (!locals.supabase || !locals.userId) {
-		return json({ error: 'Unauthorized' }, { status: 401 });
+		return json({ error: 'Sesi tidak valid. Silakan login terlebih dahulu.' }, { status: 401 });
 	}
 
 	const { error } = await locals.supabase

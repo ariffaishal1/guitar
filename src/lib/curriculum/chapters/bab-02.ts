@@ -9,19 +9,19 @@ export const bab02: Chapter = {
 	shortTitle: 'Fretboard & Octaves',
 	toneStage: 'Crunch',
 	summary:
-		'Berhenti menebak-nebak fret dari tab. Hafalkan seluruh nada di senar 6 dan 5, pakai trik pola oktaf, lalu kuasai power & octave chords rapat khas rock modern.',
+		'Hafalkan posisi nada di senar 6 dan 5 dengan pola oktaf agar tidak lagi menebak fret dari tab saat memainkan power chord dan octave chord.',
 	tunings: ['E Standard'],
 	handbook: {
 		goal: 'Membuatmu langsung tahu lokasi setiap root chord dan scale di neck gitar dalam hitungan detik, syarat mutlak jadi pemain band reguler yang mandiri.',
 		toneTip:
 			'Untuk pop-punk/emo (Green Day, MCR), gunakan tone Crunch menengah (Gain jam 12–1) di pickup Bridge. Terlalu banyak gain membuat octave chord dan slide cepat terdengar kabur.',
 		coreConcepts: [
-			'Jarak antar nada alami: semua berjarak 2 fret (1 nada), KECUALI E–F dan B–C yang hanya berjarak 1 fret (½ nada).',
+			'Jarak antar nada alami adalah 2 fret (1 nada), kecuali E–F dan B–C yang hanya berjarak 1 fret (½ nada).',
 			'Pola Oktaf (jembatan instan): dari nada mana pun di senar 6 atau 5, geser 2 senar ke bawah + 2 fret ke kanan untuk mendapatkan nada yang sama 1 oktaf lebih tinggi.',
-			'Fret 12 adalah cermin dari senar open (0 = 12). Jadi menguasai fret 0–11 otomatis berarti menguasai seluruh neck gitar!'
+			'Fret 12 adalah cermin dari senar open (0 = 12), sehingga menguasai fret 0–11 berarti menguasai seluruh pola nada di neck gitar.'
 		],
 		mechanics: [
-			'Latihan hafal nada: sebutkan nama nada KERAS-KERAS saat menekan fret (E → F → G → A → B → C → D) tanpa melihat tab.',
+			'Latihan hafal nada: sebutkan nama nada dengan suara lantang saat menekan fret (E → F → G → A → B → C → D) tanpa melihat tab.',
 			'Power chord Root-6 & Root-5: pastikan ujung telunjuk menyentuh tipis senar di atas (bila main di senar 5) dan bantalan jari meredam senar bawah yang tak terpakai.',
 			'Octave chord: gunakan jari 1 + jari 3 (atau 4) sambil membengkokkan telunjuk sedikit agar senar tengah (senar D atau G) mati total.'
 		],
@@ -129,7 +129,7 @@ export const bab02: Chapter = {
 			targetBpm: 90,
 			defaultSubdivision: '1/4',
 			whyItMatters:
-				'Semua bentuk power chord, barre chord, pentatonik, dan 3NPS di buku ini berakar pada nada di senar 6 dan 5.',
+				'Semua bentuk power chord, barre chord, pentatonik, dan 3NPS di kurikulum ini berakar pada nada di senar 6 dan 5.',
 			stepByStep: [
 				'Jadikan inlay sebagai patokan di senar 6: 0=E, 3=G, 5=A, 7=B, 9=C#, 12=E.',
 				'Ucapkan nama nada dengan suara saat memetik, karena otak jauh lebih cepat menghafal kombinasi suara + posisi.',
@@ -275,7 +275,7 @@ E |-3-----5-----------------|`,
 			targetBpm: 145,
 			defaultSubdivision: '1/8',
 			whyItMatters:
-				'Hampir seluruh lagu Green Day, MCR, Nirvana, dan rock modern menuntut perpindahan power chord vertikal (E↔A) dan horizontal secepat kilat tanpa dengung.',
+				'Banyak lagu Green Day, MCR, Nirvana, dan rock modern menuntut perpindahan power chord vertikal (E↔A) dan horizontal yang cepat tanpa dengung.',
 			stepByStep: [
 				'Bentuk power chord 2 atau 3 jari (root + 5th + oktaf) dengan posisi jari tetap mengunci jarak 2 fret.',
 				'Saat berpindah ke root senar 5 (A), tempelkan ujung telunjuk kiri sedikit menyentuh senar 6 (low E) agar tidak bocor.',
@@ -289,7 +289,7 @@ E |-3-----5-----------------|`,
 				},
 				{
 					symptom: 'Jari terasa lambat & kaku saat pindah horizontal.',
-					cause: 'Ibu jari belakang neck ikut "menempel erat" tertinggal di belakang.',
+					cause: 'Ibu jari belakang neck menempel terlalu erat sehingga tertinggal saat tangan bergeser.',
 					fix: 'Ringankan tekanan ibu jari agar seluruh lengan kiri meluncur mulus bersama bentuk chord.'
 				}
 			],
@@ -608,7 +608,7 @@ E |-------------------------------|`,
 			title: 'American Idiot',
 			artist: 'Green Day',
 			tuning: 'E Standard',
-			focusTag: 'Fast Power Chord Shifting & Tight Stops',
+			focusTag: 'Perpindahan power chord cepat dan hentian rapat',
 			youtubeId: 'Ee_uEDKJWSI',
 			practiceStages: [
 				{
@@ -638,7 +638,7 @@ E |-------------------------------|`,
 			title: 'Teenagers',
 			artist: 'My Chemical Romance',
 			tuning: 'E Standard',
-			focusTag: 'Root-6/5 Groove & Power Chord Shuffle',
+			focusTag: 'Groove root-6/5 dan shuffle power chord',
 			youtubeId: 'k6EQAOmJrbw',
 			practiceStages: [
 				{

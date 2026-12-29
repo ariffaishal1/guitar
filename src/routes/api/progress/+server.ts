@@ -6,7 +6,7 @@ const VALID_STATUSES = new Set<ProgressStatus>(['todo', 'in_progress', 'mastered
 
 export const POST: RequestHandler = async ({ request, locals }) => {
 	if (!locals.supabase || !locals.userId) {
-		return json({ error: 'Unauthorized' }, { status: 401 });
+		return json({ error: 'Sesi tidak valid. Silakan login terlebih dahulu.' }, { status: 401 });
 	}
 
 	let body: { item_key?: unknown; status?: unknown; notes?: unknown };

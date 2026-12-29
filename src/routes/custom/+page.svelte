@@ -341,7 +341,7 @@
 					Belum ada drill atau lagu custom
 				</p>
 				<p class="mx-auto mt-2 max-w-md text-xs leading-relaxed text-[#C2B9AC]">
-					Daftar ini masih kosong karena belum ada item tambahan. Isi form Tambah Drill / Lagu Custom untuk melacak target BPM dan menyimpan referensi YouTube.
+					Isi form di sebelah untuk menyimpan riff atau lagu pribadi lengkap dengan target BPM dan tautan YouTube.
 				</p>
 			</div>
 		{:else}

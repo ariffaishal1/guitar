@@ -647,7 +647,7 @@
 						/>
 					{:else}
 						<section class="console-panel p-5 text-sm leading-relaxed text-[#C2B9AC]">
-							Belum ada tab yang ditempelkan. Kamu tetap bisa memakai metronom, mencatat target BPM, dan menyimpan catatan pribadi di panel bawah.
+							Belum ada tab yang ditempelkan. Kamu tetap bisa memakai metronom, mencatat log BPM, dan menyimpan catatan pribadi di panel bawah.
 						</section>
 					{/if}
 				{/if}

@@ -4,11 +4,11 @@ export const MIN_BPM = 40;
 export const MAX_BPM = 240;
 
 export const SUBDIVISION_OPTIONS: Array<{ id: Subdivision; label: string; hint: string }> = [
-	{ id: '1/4', label: '1/4', hint: 'Quarter notes' },
-	{ id: '1/8', label: '1/8', hint: 'Eighth notes' },
-	{ id: 'triplet', label: 'Triplet', hint: '8th triplets' },
-	{ id: '1/16', label: '1/16', hint: 'Sixteenth notes' },
-	{ id: 'gallop', label: 'Gallop', hint: '8th + two 16ths (D-U-D)' }
+	{ id: '1/4', label: '1/4', hint: 'Not seperempat (quarter notes)' },
+	{ id: '1/8', label: '1/8', hint: 'Not seperdelapan (eighth notes)' },
+	{ id: 'triplet', label: 'Triplet', hint: 'Triplet seperdelapan' },
+	{ id: '1/16', label: '1/16', hint: 'Not seperenam belas (sixteenth notes)' },
+	{ id: 'gallop', label: 'Gallop', hint: 'Pola gallop: satu not 1/8 diikuti dua not 1/16 (D-U-D)' }
 ];
 
 /**

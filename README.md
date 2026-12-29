@@ -1,6 +1,6 @@
-# FretForge — Studio Latihan Gitar Elektrik Pribadi (v2)
+# FretForge: Studio Latihan Gitar Elektrik Pribadi (v2)
 
-Website pribadi untuk transisi **akustik → pemain reguler siap panggung → jago lead** (Rock / Alt-Rock → Hard Rock → Post-Hardcore / Metal) berbasis **Kurikulum 10 Bab Zero-Gap** (*mastery-gated / Rule of 5*).
+Website pribadi untuk transisi dari gitar akustik ke pemain reguler siap panggung hingga lead rock dan metal, tersusun dalam kurikulum 10 bab berbasis penguasaan (Rule of 5).
 
 Dokumentasi desain lengkap (v1 + v2) ada di [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -8,16 +8,16 @@ Dokumentasi desain lengkap (v1 + v2) ada di [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Fitur Utama (v2)
 
-- **Kurikulum Modular 10 Bab (`src/lib/curriculum/chapters/bab-01.ts..bab-10.ts`)**:
-  - **Fase 1 (Bab 1–5)**: Reset & 3-Point Muting, Peta Fretboard Senar 6 & 5 + Oktaf, Palm Muting & Sinkopasi, Drop D & Metal Gallops, Triad 3-Senar + Bending/Vibrato/Pentatonic Box 1–2.
-  - **Fase 2 (Bab 6–10)**: 5 Posisi Pentatonic & Vocal Phrasing, Biomekanika Alternate Picking (*Pickslanting / Speed Bursts*), Fluid Legato & 3NPS Natural Minor, Chord-Tone Targeting + Harmonic Minor + Dual Harmonies, String-Skipping Arpeggios + Sweep Picking + Pinch Harmonics & Soloing.
-- **Halaman Bab 4 Tab**: `1. Panduan & Video Demo`, `2. Drill & Checklist Lulus (Rule of 5)`, `3. Rutinitas 35–40 Menit`, `4. Lagu 3-Tahap`.
-- **Layered Practice Studio (`/latihan/[id]`)**:
-  - **3 Level Progresi** per drill (*Dasar Lambat → Variasi → Lick Musikal*).
-  - **Cara Main (Step-by-Step)** & **Diagnosa Kesalahan** (*Gejala → Penyebab → Perbaikan*).
-  - **Audio Preview Web Audio (*Zero SoundFont*)** langsung dari pola tab pada kecepatan `60% / 80% / 100%` (saling eksklusif dengan metronom).
-  - **Pelacak *Rule of 5***, **Fretboard SVG**, **Tablatur monospace**, **Metronom Lookahead Presisi** (+ *Gallop* & *Auto-Ramp*), serta **Log BPM & Sparkline**.
-- **22 Lagu Kurasi + Video Demo Teknik** (YouTube Embed *click-to-load* + fallback buka di tab baru) + **Drill/Lagu Custom**.
+- **Kurikulum modular 10 bab** (`src/lib/curriculum/chapters/bab-01.ts..bab-10.ts`):
+  - Fase 1 (Bab 1–5): Reset dan 3-Point Muting, peta fretboard senar 6 dan 5 + oktaf, palm muting dan sinkopasi, Drop D dan metal gallops, triad 3-senar serta bending/vibrato/pentatonic Box 1–2.
+  - Fase 2 (Bab 6–10): 5 posisi pentatonic dan vocal phrasing, biomekanika alternate picking (pickslanting / speed bursts), fluid legato dan 3NPS Natural Minor, chord-tone targeting + harmonic minor + dual harmonies, string-skipping arpeggios + sweep picking + pinch harmonics dan struktur solo.
+- **Halaman bab 4 tab**: `1. Panduan & Video Demo`, `2. Drill & Checklist Lulus (Rule of 5)`, `3. Rutinitas 35–40 Menit`, `4. Lagu 3-Tahap`.
+- **Layered Practice Studio** (`/latihan/[id]`):
+  - 3 level progresi per drill (Dasar Lambat → Variasi → Lick Musikal).
+  - Cara main (step-by-step) dan diagnosa kesalahan (gejala → penyebab → perbaikan).
+  - Audio preview Web Audio (tanpa SoundFont) langsung dari pola tab pada kecepatan `60% / 80% / 100%`, saling eksklusif dengan metronom.
+  - Pelacak Rule of 5, fretboard SVG, tablatur monospace, metronom lookahead presisi (dengan Gallop dan Auto-Ramp), serta log BPM dan sparkline.
+- **22 lagu dan video demo teknik** (YouTube Embed click-to-load dengan tautan buka di tab baru) ditambah fitur drill/lagu custom.
 
 ---
 

@@ -9,10 +9,10 @@ export const bab04: Chapter = {
 	shortTitle: 'Drop D & Gallops',
 	toneStage: 'Overdrive → High-Gain',
 	summary:
-		'Turunkan senar 6 ke D untuk suara berat instan, kuasai pola metal gallop (D-U-D), dan bongkar DNA riff modern metalcore/post-hardcore seperti A7X, Saosin, PTV, BVB, dan Alesana.',
+		'Setel senar 6 ke D untuk memainkan metal gallop (D-U-D) dan riff pedal-point khas A7X, Saosin, PTV, BVB, serta Alesana.',
 	tunings: ['E Standard', 'Drop D'],
 	handbook: {
-		goal: 'Menguasai seluruh pola rhythm gitar elektrik modern (dari gallop klasik hingga pedal-point riff cepat), sekaligus membuka pintu ke tuning turun lainnya karena polanya 100% identik.',
+		goal: 'Menguasai pola rhythm gitar elektrik modern dari gallop klasik hingga pedal-point riff cepat; pola jari yang sama langsung terpakai saat nanti memakai tuning turun seperti Drop C atau Drop C#.',
 		toneTip:
 			'Di Drop D, senar low D lebih kendor dan menghasilkan lebih banyak bass. Turunkan knob Bass sedikit (jam 10–11) dan pakai overdrive ringan (Tube Screamer style: Drive 0, Tone jam 1, Level tinggi) di depan amp high-gain untuk merapatkan low-end.',
 		coreConcepts: [
@@ -21,7 +21,7 @@ export const bab04: Chapter = {
 			'Pedal-point riff (ciri khas Unholy Confessions, Saosin, PTV, BVB, Alesana) menyelipkan nada open low D di antara melodi hammer-on/pull-off di senar A dan D.'
 		],
 		mechanics: [
-			'Saat berpindah dari E Standard ke Drop D, cukup turunkan senar 6 satu nada penuh hingga cocok oktafnya dengan senar 4 (D open). Senar 1–5 TIDAK berubah.',
+			'Saat berpindah dari E Standard ke Drop D, cukup turunkan senar 6 satu nada penuh hingga cocok oktafnya dengan senar 4 (D open). Senar 1–5 tetap pada setelan awal.',
 			'Untuk gallop: istirahatkan pergelangan kanan dengan ritme memantul teratur. Pastikan nada ke-2 (Up) dan ke-3 (Down) sama panjangnya.',
 			'Pada pedal-point: pukul hammer-on di senar A dengan tegas agar volumenya seimbang dengan chug open D.'
 		],
@@ -119,7 +119,7 @@ export const bab04: Chapter = {
 			targetBpm: 140,
 			defaultSubdivision: '1/8',
 			whyItMatters:
-				'Drop D membuka perpindahan riff super cepat menggunakan satu jari sambil mempertahankan tebalnya bunyi tiga senar sekaligus.',
+				'Drop D memudahkan perpindahan riff cepat memakai satu jari sambil menjaga ketebalan bunyi tiga senar sekaligus.',
 			stepByStep: [
 				'Gunakan jari telunjuk rata untuk menekan senar 6, 5, dan 4 bersamaan.',
 				'Biarkan bagian bawah telunjuk menyentuh senar 3, 2, dan 1 agar tidak pernah ikut berbunyi.',
@@ -431,7 +431,7 @@ D |-0--0-0----8--0--0-0----5--0--0-0----7-|`,
 			targetBpm: 165,
 			defaultSubdivision: '1/16',
 			whyItMatters:
-				'Inilah pola riff yang membuka pintu langsung ke Avenged Sevenfold, Saosin, Pierce The Veil, Black Veil Brides, dan Alesana, baik di Drop D maupun tuning turun.',
+				'Pola riff pedal-point ini menjadi dasar banyak lagu Avenged Sevenfold, Saosin, Pierce The Veil, Black Veil Brides, dan Alesana, baik di Drop D maupun tuning turun.',
 			stepByStep: [
 				'Petik open low D dengan downstroke palm-mute yang rapat.',
 				'Pindah cepat ke senar A dengan upstroke atau downstroke + hammer-on tegas.',
@@ -586,7 +586,7 @@ D |-0-----0------0----0----0-----0----0-0-|`,
 			title: 'Can You Feel My Heart',
 			artist: 'Bring Me The Horizon',
 			tuning: 'E Standard',
-			focusTag: 'Alt-Metal Dynamics (E Standard)',
+			focusTag: 'Dinamika alt-metal di E Standard',
 			youtubeId: 'QJJYpsA5tv8',
 			practiceStages: [
 				{
@@ -616,7 +616,7 @@ D |-0-----0------0----0----0-----0----0-0-|`,
 			title: 'Unholy Confessions',
 			artist: 'Avenged Sevenfold',
 			tuning: 'Drop D',
-			focusTag: 'Pedal-Point Riff (DNA Metalcore/PHC)',
+			focusTag: 'Riff pedal-point metalcore dan post-hardcore',
 			youtubeId: 'vJHqF8v5mPg',
 			note: 'Menguasai riff ini membuka akses langsung ke pola gitar Saosin, Pierce The Veil, Black Veil Brides & Alesana (yang memakai tuning turun identik).',
 			practiceStages: [

@@ -9,7 +9,7 @@ export const bab10: Chapter = {
 	shortTitle: 'Sweep, Pinch & Solo',
 	toneStage: 'Modern High-Gain Solo',
 	summary:
-		'Bab puncak! Satukan seluruh senjata lead modern: string-skipping arpeggio, sweep picking 3- & 5-senar, pinch harmonics menggigit, dan arsitektur membangun solo penuh.',
+		'Bab penutup kurikulum: gabungkan string-skipping arpeggio, sweep picking 3 dan 5 senar, pinch harmonics, serta struktur menyusun solo penuh.',
 	tunings: ['E Standard', 'Drop D'],
 	handbook: {
 		goal: 'Menguasai teknik lead tingkat lanjut yang bersih dan bebas suara menumpuk, serta mampu merancang solo penuh (awal → klimaks → resolusi) di atas lagu hard rock/metal.',
@@ -17,19 +17,19 @@ export const bab10: Chapter = {
 			'Pinch harmonics paling mudah keluar di pickup Bridge dengan Gain tinggi dan sedikit tambahan Treble/Presence. Saat sweep picking, gunakan pickup Neck untuk suara bulat dan pastikan noise control 2 tangan aktif.',
 		coreConcepts: [
 			'String-Skipping Arpeggio (Paul Gilbert) melewati 1 senar dengan sengaja untuk menciptakan lompatan interval lebar yang modern & sangat enak di alternate/legato.',
-			'Sweep Picking adalah SATU sapuan pick mulus ke bawah (D-D-D) atau atas (U-U-U), BUKAN petikan terpisah, dan tangan kiri wajib memutus setiap nada sesaat setelah berbunyi agar tidak berubah menjadi chord.',
+			'Sweep Picking adalah satu sapuan pick mengalir ke bawah (D-D-D) atau atas (U-U-U), bukan petikan terpisah, sementara tangan kiri memutus tiap nada sesaat setelah berbunyi agar tidak menumpuk menjadi chord.',
 			'Struktur Solo Profesional: Pembuka (motif sederhana di register menengah) → Pengembangan (sequence/harmony/naik oktaf) → Klimaks (bend tinggi, sweep/pinch) → Resolusi (pulang ke chord tone).'
 		],
 		mechanics: [
 			'Sweep Picking: miringkan tangan kiri ringan untuk rolling finger di fret yang sama saat berpindah senar tanpa membiarkan 2 senar berdenging bersamaan.',
 			'Pinch Harmonic: tahan pick sangat pendek (~1 mm), lalu putar sedikit ibu jari kanan sehingga daging tepinya langsung menyenggol senar sesaat setelah ujung pick.',
-			'Cari "sweet spot" node harmonic dengan menggeser letak tangan kanan di antara bridge dan neck pickup, karena setiap fret punya titik jeritan terbaik yang berbeda!'
+			'Cari titik sweet spot node harmonic dengan menggeser letak tangan kanan di antara bridge dan neck pickup, karena tiap fret punya titik resonansi terbaik yang berbeda.'
 		],
 		commonMistakes: [
 			{
 				symptom: 'Sweep arpeggio terdengar seperti chord strum biasa yang kotor.',
 				cause: 'Jari kiri masih menahan nada sebelumnya saat pindah ke senar berikutnya.',
-				fix: 'Latih di 60 BPM: bunyikan 1 nada bersih, ANGKAT tekanan sedikit sampai mati total, baru bunyikan nada berikutnya.'
+				fix: 'Latih di 60 BPM: bunyikan 1 nada bersih, angkat tekanan sedikit sampai mati total, baru bunyikan nada berikutnya.'
 			},
 			{
 				symptom: 'Pinch harmonic cuma terdengar seperti nada mati "pluk".',
@@ -87,7 +87,7 @@ export const bab10: Chapter = {
 		},
 		{
 			order: 4,
-			label: 'Aplikasi Lagu (Boss Final)',
+			label: 'Aplikasi Lagu Penutup',
 			durationMin: 10,
 			focus: 'Bongkar Avenged Sevenfold – Bat Country bertahap + referensi bonus Guns N\' Roses.',
 			targetHref: '/bab/bab-10-arpeggios-sweep-pinch-soloing#lagu',
@@ -124,7 +124,7 @@ export const bab10: Chapter = {
 			targetBpm: 140,
 			defaultSubdivision: '1/16',
 			whyItMatters:
-				'Melewati senar dengan hammer-on/pull-off memberi suara arpeggio modern super lebar, alternatif keren sebelum kamu benar-benar menguasai sweep 5-senar.',
+				'Melewati senar dengan hammer-on/pull-off menghasilkan arpeggio berinterval lebar, sekaligus latihan transisi sebelum menguasai sweep 5-senar.',
 			stepByStep: [
 				'Gunakan senar G dan senar e (lewati senar B dengan sengaja).',
 				'Pastikan telapak kanan tetap meredam senar bass dan jari telunjuk kiri meredam tipis senar B yang dilewati.',
@@ -144,7 +144,7 @@ export const bab10: Chapter = {
 					startBpm: 70,
 					targetBpm: 102,
 					defaultSubdivision: '1/8',
-					tip: 'Sengaja lewati senar B dan rasakan lompatan suara dramatisnya!',
+					tip: 'Lewati senar B dengan sengaja untuk melatih lompatan interval yang lebar.',
 					fretboard: {
 						tuning: 'E Standard',
 						minFret: 4,
@@ -336,7 +336,7 @@ E |------------------|`,
 					startBpm: 68,
 					targetBpm: 112,
 					defaultSubdivision: 'triplet',
-					tip: 'Pola mayor G memakai bentuk G7, B8, e7–10; rasakan bedanya warna minor vs mayor!',
+					tip: 'Pola mayor G memakai bentuk G7, B8, e7–10; bandingkan warna minor dan mayornya.',
 					fretboard: {
 						tuning: 'E Standard',
 						minFret: 6,
@@ -384,7 +384,7 @@ E |--------------------------------------|`,
 					startBpm: 72,
 					targetBpm: 135,
 					defaultSubdivision: 'triplet',
-					tip: 'Pola puncak shred modern: sapu D-D-D-D-D dari A12 sampai e12 tanpa berhenti!',
+					tip: 'Pola 5-senar penuh: sapu D-D-D-D-D dari A12 sampai e12 dalam satu gerak mulus.',
 					fretboard: {
 						tuning: 'E Standard',
 						minFret: 7,
@@ -435,7 +435,7 @@ E |------------------------------|`,
 			targetBpm: 130,
 			defaultSubdivision: '1/8',
 			whyItMatters:
-				'Menutup perjalanan dari akustik ke jago lead: kamu tahu cara membuat nada menjerit di distorsi tinggi sekaligus menyusun solo yang bercerita utuh.',
+				'Sebagai penutup kurikulum lead, latihan ini memadukan aksen pinch harmonic di distorsi tinggi dengan alur penyusunan solo yang utuh.',
 			stepByStep: [
 				'Pickup Bridge + Gain tinggi, lalu pegang pick pendek sampai hanya ujungnya tampak.',
 				'Petik senar G fret 7 dan langsung senggol dengan sisi daging jempol untuk memicu harmonic squeal.',
@@ -522,7 +522,7 @@ D |-0-0-0-0-----------0-0-0-0-------|`,
 					startBpm: 88,
 					targetBpm: 130,
 					defaultSubdivision: '1/16',
-					tip: 'Awal tenang → Run naik → Bend klimaks → Pinch Harmonic resolusi di Root D!',
+					tip: 'Urutan alur: pembuka tenang, run naik, bend klimaks, lalu pinch harmonic di Root D.',
 					fretboard: {
 						tuning: 'Drop D',
 						minFret: 5,
@@ -564,7 +564,7 @@ D |-------------------------------|`,
 			title: 'Bat Country',
 			artist: 'Avenged Sevenfold',
 			tuning: 'Drop D',
-			focusTag: 'Boss Final: Speed Runs, Dual Harmonies & Sweep Accents',
+			focusTag: 'Ujian akhir: speed run, harmoni kembar, dan sweep picking',
 			youtubeId: 'IHS3qJdxefY',
 			practiceStages: [
 				{
@@ -583,7 +583,7 @@ D |-------------------------------|`,
 					stage: 3,
 					title: 'Full Song + Solo Klimaks',
 					tempoHint: '85–100%',
-					focus: 'Gabungkan seluruh bagian sebagai target akhir perjalanan lead modern!'
+					focus: 'Gabungkan seluruh bagian sebagai target akhir latihan lead modern.'
 				}
 			]
 		},
@@ -594,7 +594,7 @@ D |-------------------------------|`,
 			title: "Sweet Child O' Mine",
 			artist: "Guns N' Roses",
 			tuning: 'Eb Standard',
-			focusTag: 'Bonus Lead Klasik (Bentuk Jari = E Standard)',
+			focusTag: 'Bonus lead klasik (pola jari sama dengan E Standard)',
 			youtubeId: '1w7OgIMMRc4',
 			isBonus: true,
 			note: 'Tuning turun ½ nada dari E Standard (pola jari 100% identik). Untuk lagu band Drop C/C# (Saosin, Pierce The Veil, Black Veil Brides, Alesana, BMTH), gunakan halaman Custom untuk melacak BPM dan YouTube-nya.',

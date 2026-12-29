@@ -217,12 +217,12 @@
 			<svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 				<path d="M6 5h4v14H6V5Zm8 0h4v14h-4V5Z" />
 			</svg>
-			<span>PAUSE</span>
+			<span>Jeda</span>
 		{:else}
 			<svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 				<path d="M8 5.14v14l11-7-11-7Z" />
 			</svg>
-			<span>PLAY</span>
+			<span>Putar</span>
 		{/if}
 		<kbd class="rounded-[3px] border border-[#14110C]/30 bg-[#14110C]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold">
 			Space
@@ -341,7 +341,7 @@
 		<button
 			type="button"
 			onclick={togglePlay}
-			aria-label={isRunning ? 'Pause metronom' : 'Play metronom'}
+			aria-label={isRunning ? 'Jeda metronom' : 'Putar metronom'}
 			class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E5A024] text-[#14110C] transition-colors hover:bg-[#F0B23E] active:bg-[#D18F1B]"
 		>
 			{#if isRunning}

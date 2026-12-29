@@ -9,20 +9,20 @@ export const bab08: Chapter = {
 	shortTitle: 'Legato & 3NPS Scales',
 	toneStage: 'High-Gain Liquid Lead',
 	summary:
-		'Ubah solomu menjadi cair tanpa kelelahan tangan kanan. Kuasai hammer-on & pull-off bertenaga, 7 bentuk 3NPS Natural Minor (Aeolian), serta sequencing ala John Petrucci.',
+		'Bangun permainan legato yang bertenaga untuk mengurangi beban tangan kanan sambil memetakan 7 bentuk 3NPS Natural Minor (Aeolian) dan sequencing ala John Petrucci.',
 	tunings: ['E Standard'],
 	handbook: {
 		goal: 'Menguasai seluruh peta nada Natural Minor (Aeolian) secara simetris 3 nada per senar sehingga jari kirimu bergerak lincah & bersih di high-gain tanpa selalu bergantung pada pick.',
 		toneTip:
 			'Legato terdengar jauh lebih cair di pickup Neck dengan sedikit tambahan kompresi/sustain (gain sedang-tinggi), namun wajib latihan tanpa efek sesekali untuk mengecek kekuatan jari kiri.',
 		coreConcepts: [
-			'3-Notes-Per-String (3NPS) memberi tepat 3 nada di tiap senar (6 senar × 3 = 18 nada per posisi), membuat pola jari simetris dan sempurna untuk legato maupun shred cepat.',
+			'3-Notes-Per-String (3NPS) memberi tepat 3 nada di tiap senar (6 senar × 3 = 18 nada per posisi), sehingga pola jarinya simetris dan nyaman dipakai untuk legato maupun alternate picking cepat.',
 			'Seluruh 7 pola 3NPS sebenarnya adalah 1 tangga nada yang sama (C Mayor / A Natural Minor) dimulai dari 7 titik nada berbeda di sepanjang neck.',
-			'Scale sequencing (pola 3-an, 4-an, 6-an ala Petrucci) langsung mengubah scale membosankan menjadi kalimat solo profesional.'
+			'Scale sequencing (pola 3-an, 4-an, 6-an ala Petrucci) mengubah urutan tangga nada datar menjadi frasa solo yang lebih musikal.'
 		],
 		mechanics: [
 			'Hammer-on: jatuhkan jari cepat dari jarak dekat tepat di samping kawat fret seperti tombol piano tegas.',
-			'Pull-off (kesalahan paling sering!): JANGAN angkat jari tegak lurus ke udara, melainkan sentil/flick senar tipis ke bawah menuju lantai agar volumenya tebal setara nada petikan.',
+			'Pull-off (kesalahan yang sering terjadi): jangan angkat jari tegak lurus ke udara, melainkan sentil (flick) senar tipis ke bawah menuju lantai agar volumenya setara nada petikan.',
 			'Redam senar atas memakai sisi bawah telunjuk kiri agar tidak ikut berbunyi saat jari bergerak di senar bawah.'
 		],
 		commonMistakes: [
@@ -34,7 +34,7 @@ export const bab08: Chapter = {
 			{
 				symptom: 'Muncul suara berantakan dari senar atas saat melaju di senar B dan e.',
 				cause: 'Tidak menggeser telapak kanan turun menjaga senar bass.',
-				fix: 'Gunakan tangan kanan sebagai "sapu pengaman" yang menempel ringan di senar 4–6.'
+				fix: 'Tempelkan sisi tangan kanan ringan di senar 4–6 untuk meredam dengung saat jari bermain di senar tipis.'
 			}
 		],
 		demoVideos: [
@@ -116,7 +116,7 @@ export const bab08: Chapter = {
 			whyItMatters:
 				'Legato bersih menghilangkan bunyi petikan kaku sehingga solo ballad rock/metal (seperti Fade to Black & Nightmare) terdengar halus seperti vokal.',
 			stepByStep: [
-				'Petik HANYA nada pertama pada tiap senar; seluruh nada berikutnya lahir dari jari kiri.',
+				'Petik cukup nada pertama pada tiap senar; seluruh nada berikutnya dibunyikan oleh jari kiri.',
 				'Saat turun (pull-off), sentil senar tipis ke bawah menuju lantai supaya nadanya tetap tajam.',
 				'Rekam audio HP dan cek: apakah nada ke-2 & ke-3 sama keras dengan nada ke-1 yang dipetik?'
 			],
@@ -134,7 +134,7 @@ export const bab08: Chapter = {
 					startBpm: 68,
 					targetBpm: 105,
 					defaultSubdivision: 'triplet',
-					tip: 'Pick 1 kali di awal ketukan 1 dan 3 saja!',
+					tip: 'Cukup petik 1 kali di awal ketukan 1 dan 3.',
 					fretboard: {
 						tuning: 'E Standard',
 						minFret: 4,
@@ -597,7 +597,7 @@ E |-------------------------------|`,
 			title: 'Knights of Cydonia',
 			artist: 'Muse',
 			tuning: 'E Standard',
-			focusTag: 'Tremolo Picking, Legato & Epic Lead Runs',
+			focusTag: 'Tremolo picking, legato, dan run lead panjang',
 			youtubeId: 'G_sBOsh-vyI',
 			practiceStages: [
 				{
@@ -627,7 +627,7 @@ E |-------------------------------|`,
 			title: 'Fade to Black (Outro Solo)',
 			artist: 'Metallica',
 			tuning: 'E Standard',
-			focusTag: 'Melodic Natural Minor & Long-Form Legato',
+			focusTag: 'Natural minor melodis dan legato panjang',
 			youtubeId: '9HZ_tx8aWuA',
 			practiceStages: [
 				{
